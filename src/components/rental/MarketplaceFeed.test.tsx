@@ -10,9 +10,11 @@ vi.mock("@/lib/api", () => ({
 import { MarketplaceFeed } from "./MarketplaceFeed";
 
 describe("MarketplaceFeed", () => {
-  it("shows honest empty state and allows switching into sample preview and table mode", async () => {
+  it("shows onboarding state and switches cleanly into sample preview and table mode", async () => {
     render(<MarketplaceFeed />);
-    expect(await screen.findByText(/No auditors are published publicly yet\./i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/No researchers have published live slots yet\./i),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Preview Sample Roster" }));
     expect(

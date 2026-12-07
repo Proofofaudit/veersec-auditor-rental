@@ -236,7 +236,7 @@ export function AuditorStudioView() {
             <Shield className="mt-0.5 h-5 w-5 text-[var(--vs-accent)]" />
             <div>
               <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--vs-fg)]">
-                Tier Gate Eligibility (`MIN_LISTING_SCORE = {MIN_LISTING_SCORE}`)
+                Researcher Tier Gate (Minimum {MIN_LISTING_SCORE} Reputation Score)
               </p>
               <p className="m-0 mt-1 text-sm text-[var(--vs-body)]">
                 {!user

@@ -1,255 +1,238 @@
 "use client";
 
+import clsx from "clsx";
+import { Calendar, CheckCircle2, Lock, ShieldCheck, Star } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
+import { Arrow } from "@/components/ui/Primitives";
 
-interface RentalStage {
+interface SprintOption {
   id: string;
-  step: string;
   tabLabel: string;
-  routeCall: string;
-  headline: string;
-  summary: string;
-  statusTag: string;
-  statusTone: "cobalt" | "amber" | "emerald" | "crimson";
-  awaitingPct: number;
-  heldPct: number;
-  releasedPct: number;
-  ledgerRows: Array<{ label: string; value: string; tone?: "emerald" | "amber" | "default" }>;
-  invariant: string;
+  serviceTitle: string;
+  durationLabel: string;
+  rateLabel: string;
+  escrowTotal: string;
+  deliverable: string;
+  windowNote: string;
 }
 
-const RENTAL_STAGES: RentalStage[] = [
+const SPRINT_OPTIONS: SprintOption[] = [
   {
-    id: "publish",
-    step: "01",
-    tabLabel: "Publish rate",
-    routeCall: "POST /api/auditor-rental/listings",
-    headline: "Tier-gated auditor publishes availability & USDC rate card",
-    summary:
-      "Auditors with canonical Proof of Audits reputation score >= 50 publish specializations, service types, and hourly/daily/monthly rates.",
-    statusTag: "Published · Tier T1",
-    statusTone: "cobalt",
-    awaitingPct: 100,
-    heldPct: 0,
-    releasedPct: 0,
-    ledgerRows: [
-      { label: "Reputation snapshot", value: "985 pts (T1 Elite)" },
-      { label: "Hourly / Daily rate", value: "250 / 1,800 USDC" },
-      { label: "Rate lock guarantee", value: "Snapshotted per booking" },
-    ],
-    invariant: "MIN_LISTING_SCORE = 50 · rate updates apply only to future bookings",
+    id: "pr",
+    tabLabel: "4h PR Diff",
+    serviceTitle: "PR & Diff Review",
+    durationLabel: "4 hours",
+    rateLabel: "250 USDC / hr",
+    escrowTotal: "1,000 USDC",
+    deliverable: "Commit-scoped risk review & patch sign-off",
+    windowNote: "Same-day turnaround · 7-day acceptance window",
   },
   {
-    id: "book",
-    step: "02",
-    tabLabel: "Book slot",
-    routeCall: "POST /api/auditor-rental/bookings",
-    headline: "Protocol locks a non-overlapping audit or fix window",
-    summary:
-      "Booking derives agreed_price_atomic = units x rate and end_time deterministically, while PostgreSQL GiST exclusion blocks overlapping active slots.",
-    statusTag: "pending_escrow",
-    statusTone: "amber",
-    awaitingPct: 100,
-    heldPct: 0,
-    releasedPct: 0,
-    ledgerRows: [
-      { label: "Sample sprint slot", value: "5 days · Audit Review" },
-      { label: "Agreed escrow price", value: "9,000 USDC (9000000000)", tone: "amber" },
-      { label: "Pre-funding cancel", value: "Free by either party" },
-    ],
-    invariant: "EXCLUDE USING gist (auditor_id WITH =, tstzrange(start, end) WITH &&)",
+    id: "fix",
+    tabLabel: "1d Fix Check",
+    serviceTitle: "Fix Implementation & Verification",
+    durationLabel: "1 day (24h)",
+    rateLabel: "1,800 USDC / day",
+    escrowTotal: "1,800 USDC",
+    deliverable: "Regression tests & remediation confirmation",
+    windowNote: "Dedicated 24h slot · 7-day acceptance window",
   },
   {
-    id: "fund",
-    step: "03",
-    tabLabel: "Fund escrow",
-    routeCall: "POST /bookings/:id/fund-escrow",
-    headline: "Chain-verified Base Sepolia USDC event moves escrow to held",
-    summary:
-      "Serializable transaction verifies funded >= agreed_price_atomic and enforces UNIQUE (chain_id=84532, tx_hash, log_index) replay protection.",
-    statusTag: "escrow_funded · held",
-    statusTone: "cobalt",
-    awaitingPct: 0,
-    heldPct: 100,
-    releasedPct: 0,
-    ledgerRows: [
-      { label: "Network / Asset", value: "Base Sepolia (84532) · USDC" },
-      { label: "Held in escrow", value: "9,000 USDC", tone: "emerald" },
-      { label: "Replay guard", value: "(84532, tx_hash, log_index)" },
-    ],
-    invariant: "escrow_underfunded rejected at 409 · duplicate_chain_event blocked",
+    id: "sprint",
+    tabLabel: "5d Audit Sprint",
+    serviceTitle: "Focused Audit Review",
+    durationLabel: "5 days",
+    rateLabel: "1,800 USDC / day",
+    escrowTotal: "9,000 USDC",
+    deliverable: "Deep invariant review, PoC traces & debrief",
+    windowNote: "Non-overlapping 5d lock · 7-day acceptance window",
   },
   {
-    id: "settle",
-    step: "04",
-    tabLabel: "Deliver & settle",
-    routeCall: "POST /deliver -> /accept-delivery",
-    headline: "Proof tx starts 7-day acceptance window; approval releases funds",
-    summary:
-      "Auditor submits delivery_tx_hash and artifacts. Protocol acceptance releases escrow, triggers EAS attestation, and unlocks 1-5 star rating without polluting bug-finding score.",
-    statusTag: "completed · released",
-    statusTone: "emerald",
-    awaitingPct: 0,
-    heldPct: 0,
-    releasedPct: 100,
-    ledgerRows: [
-      { label: "Acceptance window", value: "7 days (604,800s)" },
-      { label: "Escrow settled", value: "9,000 USDC released", tone: "emerald" },
-      { label: "Stale timeout action", value: "Routes to admin_review (never auto-pay)" },
-    ],
-    invariant: "ON CONFLICT (booking_id, settlement_type, idempotency_key) DO NOTHING",
+    id: "retainer",
+    tabLabel: "1mo Retainer",
+    serviceTitle: "Continuous Security Advisory",
+    durationLabel: "1 calendar month",
+    rateLabel: "34,000 USDC / mo",
+    escrowTotal: "34,000 USDC",
+    deliverable: "Ongoing design reviews, PR checks & launch readiness",
+    windowNote: "Exclusive monthly commitment · Base Sepolia escrow",
   },
 ];
 
-const BADGE_TONE: Record<RentalStage["statusTone"], string> = {
-  cobalt: "border-[var(--vs-accent-border)] bg-[var(--vs-accent-soft)] text-[var(--vs-accent-ink)]",
-  amber: "border-[var(--vs-amber-border)] bg-[var(--vs-amber-soft)] text-[var(--vs-amber)]",
-  emerald: "border-[var(--vs-emerald-border)] bg-[var(--vs-emerald-soft)] text-[var(--vs-emerald)]",
-  crimson: "border-[var(--vs-crimson-border)] bg-[var(--vs-crimson-soft)] text-[var(--vs-crimson)]",
-};
+const SLOT_DATES = ["Dec 9 · 10:00 UTC", "Dec 11 · 14:00 UTC", "Dec 15 · 09:00 UTC"];
 
 export function RentalEscrowFlow() {
-  const [activeId, setActiveId] = useState<string>("fund");
-  const current = RENTAL_STAGES.find((stage) => stage.id === activeId) ?? RENTAL_STAGES[2];
+  const [selectedId, setSelectedId] = useState<string>("sprint");
+  const [selectedSlot, setSelectedSlot] = useState<string>(SLOT_DATES[0]);
+
+  const current = SPRINT_OPTIONS.find((item) => item.id === selectedId) ?? SPRINT_OPTIONS[2];
 
   return (
     <div className="overflow-hidden rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white shadow-[var(--vs-shadow-subtle)]">
-      {/* Ledger Chrome */}
+      {/* Top Booking Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--vs-rule)] bg-[var(--vs-surface)] px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[var(--vs-emerald)]" aria-hidden="true" />
           <span className="vs-mono text-[0.75rem] font-semibold text-[var(--vs-fg)]">
-            auditorRentalRoutes.ts
-          </span>
-          <span className="text-[var(--vs-rule-strong)]" aria-hidden="true">
-            /
-          </span>
-          <span className="vs-mono text-[0.6875rem] text-[var(--vs-muted)]">
-            Base Sepolia · 84532
+            Live Researcher Slot Preview
           </span>
         </div>
-        <span
-          className={`vs-mono inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-medium ${BADGE_TONE[current.statusTone]}`}
-        >
-          {current.statusTag}
+        <span className="vs-mono rounded-full border border-[var(--vs-emerald-border)] bg-[var(--vs-emerald-soft)] px-2.5 py-0.5 text-[0.6875rem] font-medium text-[var(--vs-emerald)]">
+          Upfront USDC Escrow
         </span>
       </div>
 
-      {/* Stage Tabs */}
+      {/* Researcher Profile Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--vs-rule)] px-5 py-4">
+        <div className="flex items-center gap-3.5">
+          <div
+            aria-hidden="true"
+            className="vs-mono flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] text-sm font-semibold text-[var(--vs-fg)]"
+          >
+            LA
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[0.9375rem] font-semibold tracking-tight text-[var(--vs-fg)]">
+                Lead Invariant Architect
+              </span>
+              <span className="vs-mono rounded bg-[var(--vs-accent-soft)] px-2 py-0.5 text-[0.6875rem] font-semibold text-[var(--vs-accent-ink)]">
+                T1 Elite · 985 pts
+              </span>
+            </div>
+            <p className="vs-mono m-0 mt-1 text-[0.75rem] text-[var(--vs-muted)]">
+              DEX AMMs · Lending · Fixed-Point Math
+            </p>
+          </div>
+        </div>
+
+        <div className="vs-mono inline-flex items-center gap-1 text-xs font-semibold text-[var(--vs-fg)]">
+          <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+          4.95
+          <span className="font-normal text-[var(--vs-muted)]">(14 reviews)</span>
+        </div>
+      </div>
+
+      {/* Sprint Package Tabs */}
       <div
         role="tablist"
-        aria-label="Inspect Auditor Rental lifecycle stage"
+        aria-label="Choose researcher sprint package"
         className="grid grid-cols-2 border-b border-[var(--vs-rule)] bg-[var(--vs-surface)] sm:grid-cols-4"
       >
-        {RENTAL_STAGES.map((stage) => {
-          const selected = stage.id === current.id;
+        {SPRINT_OPTIONS.map((opt) => {
+          const selected = opt.id === current.id;
           return (
             <button
-              key={stage.id}
+              key={opt.id}
               type="button"
               role="tab"
               aria-selected={selected}
-              onClick={() => setActiveId(stage.id)}
-              className={`vs-focus flex flex-col items-start gap-0.5 border-r border-[var(--vs-rule)] px-3.5 py-2.5 text-left last:border-r-0 transition-colors cursor-pointer ${
+              onClick={() => setSelectedId(opt.id)}
+              className={clsx(
+                "vs-focus flex flex-col items-start gap-0.5 border-r border-[var(--vs-rule)] px-3.5 py-2.5 text-left last:border-r-0 transition-colors cursor-pointer",
                 selected
                   ? "bg-white text-[var(--vs-fg)] shadow-[inset_0_-2px_0_0_var(--vs-accent)]"
-                  : "text-[var(--vs-muted)] hover:bg-white/60 hover:text-[var(--vs-fg)]"
-              }`}
+                  : "text-[var(--vs-muted)] hover:bg-white/70 hover:text-[var(--vs-fg)]",
+              )}
             >
-              <span className="vs-mono text-[0.625rem] uppercase tracking-[0.1em] opacity-80">
-                {stage.step}
-              </span>
-              <span className="text-[0.8125rem] font-semibold tracking-tight">{stage.tabLabel}</span>
+              <span className="vs-mono text-[0.6875rem] font-semibold">{opt.tabLabel}</span>
+              <span className="vs-mono text-[0.6875rem] opacity-80">{opt.escrowTotal}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Body */}
+      {/* Interactive Slot & Escrow Breakdown */}
       <div className="vs-blueprint-surface p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <code className="vs-mono rounded border border-[var(--vs-rule-strong)] bg-white px-2.5 py-1 text-[0.75rem] font-medium text-[var(--vs-accent-ink)]">
-            {current.routeCall}
-          </code>
-          <span className="vs-mono text-[0.6875rem] text-[var(--vs-muted)]">
-            121_auditor_rental.sql
-          </span>
-        </div>
-
-        <h2 className="m-0 mt-4 text-[1.1875rem] font-semibold leading-snug tracking-tight text-[var(--vs-fg)]">
-          {current.headline}
-        </h2>
-        <p className="m-0 mt-2 text-[0.875rem] leading-[1.6] text-[var(--vs-body)]">
-          {current.summary}
-        </p>
-
-        {/* Escrow Allocation Bar */}
-        <div className="mt-5">
-          <div className="vs-mono mb-1.5 flex items-center justify-between text-[0.6875rem] text-[var(--vs-muted)]">
-            <span>Escrow state distribution</span>
-            <span>USDC (6 decimals)</span>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.1em] text-[var(--vs-muted)]">
+              Selected Package
+            </p>
+            <h2 className="m-0 mt-1 text-[1.1875rem] font-semibold tracking-tight text-[var(--vs-fg)]">
+              {current.serviceTitle} ({current.durationLabel})
+            </h2>
           </div>
-          <div
-            aria-hidden="true"
-            className="flex h-2.5 w-full overflow-hidden rounded-full border border-[var(--vs-rule-strong)] bg-white"
-          >
-            {current.awaitingPct > 0 && (
-              <div
-                className="vs-bar-segment h-full bg-[#b45309]"
-                style={{ width: `${current.awaitingPct}%` }}
-              />
-            )}
-            {current.heldPct > 0 && (
-              <div
-                className="vs-bar-segment h-full bg-[var(--vs-accent)]"
-                style={{ width: `${current.heldPct}%` }}
-              />
-            )}
-            {current.releasedPct > 0 && (
-              <div
-                className="vs-bar-segment h-full bg-[var(--vs-emerald)]"
-                style={{ width: `${current.releasedPct}%` }}
-              />
-            )}
-          </div>
-          <div className="vs-mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem] text-[var(--vs-muted)]">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#b45309]" />
-              Awaiting
+          <div className="text-right">
+            <span className="vs-mono block text-xl font-semibold text-[var(--vs-fg)]">
+              {current.escrowTotal}
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[var(--vs-accent)]" />
-              Held in escrow
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[var(--vs-emerald)]" />
-              Released
+            <span className="vs-mono text-[0.6875rem] text-[var(--vs-muted)]">
+              {current.rateLabel}
             </span>
           </div>
         </div>
 
-        {/* Ledger Rows */}
-        <dl className="m-0 mt-5 divide-y divide-[var(--vs-rule)] rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white">
-          {current.ledgerRows.map((row) => (
-            <div key={row.label} className="flex items-center justify-between gap-4 px-4 py-2.5">
-              <dt className="text-[0.8125rem] text-[var(--vs-muted)]">{row.label}</dt>
-              <dd
-                className={`vs-mono m-0 text-[0.8125rem] font-semibold ${
-                  row.tone === "emerald"
-                    ? "text-[var(--vs-emerald)]"
-                    : row.tone === "amber"
-                      ? "text-[var(--vs-amber)]"
-                      : "text-[var(--vs-fg)]"
-                }`}
-              >
-                {row.value}
-              </dd>
-            </div>
-          ))}
+        {/* Available Start Slots */}
+        <div className="mt-4">
+          <p className="vs-mono m-0 mb-2 flex items-center gap-1.5 text-[0.6875rem] uppercase tracking-[0.1em] text-[var(--vs-muted)]">
+            <Calendar className="h-3.5 w-3.5" />
+            Next available start windows
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {SLOT_DATES.map((slot) => {
+              const active = slot === selectedSlot;
+              return (
+                <button
+                  key={slot}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedSlot(slot)}
+                  className={clsx(
+                    "vs-focus vs-mono cursor-pointer rounded-md border px-2.5 py-1.5 text-[0.75rem] transition-colors",
+                    active
+                      ? "border-[var(--vs-fg)] bg-[var(--vs-fg)] text-white font-medium"
+                      : "border-[var(--vs-rule-strong)] bg-white text-[var(--vs-body)] hover:text-[var(--vs-fg)]",
+                  )}
+                >
+                  {slot}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Escrow Summary Rows */}
+        <dl className="m-0 mt-4 divide-y divide-[var(--vs-rule)] rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white text-xs">
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+            <dt className="text-[var(--vs-muted)]">Deliverable scope</dt>
+            <dd className="m-0 font-medium text-[var(--vs-fg)] text-right">{current.deliverable}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+            <dt className="text-[var(--vs-muted)]">Selected start</dt>
+            <dd className="vs-mono m-0 font-medium text-[var(--vs-accent-ink)]">{selectedSlot}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+            <dt className="text-[var(--vs-muted)]">Escrow release rule</dt>
+            <dd className="vs-mono m-0 text-[var(--vs-emerald)]">{current.windowNote}</dd>
+          </div>
         </dl>
 
-        <p className="vs-mono m-0 mt-4 rounded-md border border-[var(--vs-rule)] bg-white px-3 py-2 text-[0.6875rem] text-[var(--vs-body)]">
-          Invariant: {current.invariant}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3 text-[0.75rem] text-[var(--vs-body)]">
+            <span className="inline-flex items-center gap-1">
+              <Lock className="h-3.5 w-3.5 text-[var(--vs-accent)]" />
+              Non-overlapping slot lock
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--vs-emerald)]" />
+              Base Sepolia (84532)
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--vs-fg)]" />
+              0% buyer fee markup
+            </span>
+          </div>
+
+          <Link
+            href="/listings/11111111-1111-4111-8111-111111111101"
+            className="vs-btn px-4 text-xs"
+          >
+            Inspect Dossier
+            <Arrow size={13} />
+          </Link>
+        </div>
       </div>
     </div>
   );

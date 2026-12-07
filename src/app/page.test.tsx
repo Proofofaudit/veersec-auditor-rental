@@ -10,17 +10,18 @@ vi.mock("@/lib/api", () => ({
 import HomePage from "./page";
 
 describe("VeerSec Auditor Rental HomePage", () => {
-  it("renders Auditor Rental hero, stages, estimator, and excludes ETHSecurity Intelligence copy", async () => {
+  it("renders Auditor Rental hero, dual audience tabs, roster, and excludes ETHSecurity Intelligence copy", async () => {
     const { container } = render(<HomePage />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /Vetted security talent booked by/i }),
+      screen.getByRole("heading", { level: 1, name: /Book vetted auditors on/i }),
     ).toBeInTheDocument();
     expect(
-      await screen.findByText(/No auditors are published publicly yet\./i),
+      await screen.findByText(/No researchers have published live slots yet\./i),
     ).toBeInTheDocument();
-    expect(screen.getByText("Pending escrow")).toBeInTheDocument();
-    expect(screen.getByText("Admin review")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /For Protocols/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /For Auditors/i })).toBeInTheDocument();
+    expect(screen.getByText(/01 · Pending escrow/i)).toBeInTheDocument();
 
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/TheDAO|ETHSecurity Intelligence|55 ballot initiatives/i);

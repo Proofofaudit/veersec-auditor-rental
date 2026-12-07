@@ -312,7 +312,20 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
           <div className="space-y-6 lg:col-span-7">
             <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-6 sm:p-8 shadow-[var(--vs-shadow-subtle)]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--vs-rule)] pb-4">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="vs-mono inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] text-xs font-semibold text-[var(--vs-fg)]"
+                  >
+                    {listing.headline
+                      .replace(/[^a-zA-Z0-9\s]/g, " ")
+                      .trim()
+                      .split(/\s+/)
+                      .slice(0, 2)
+                      .map((w) => w[0] ?? "")
+                      .join("")
+                      .toUpperCase() || "VS"}
+                  </span>
                   <StatusPill tone={listing.tierSnapshot === 1 ? "accent" : "neutral"}>
                     {tierInfo.name} · {listing.scoreSnapshot} pts
                   </StatusPill>
@@ -586,7 +599,7 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
                                     : "cursor-pointer border-[var(--vs-rule-strong)] bg-white text-[var(--vs-body)]",
                               )}
                             >
-                              {basis.slice(0, 2)}
+                              {basis}
                             </button>
                           );
                         })}

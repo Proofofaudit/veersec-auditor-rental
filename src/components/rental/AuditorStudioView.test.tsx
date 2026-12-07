@@ -5,7 +5,7 @@ import { AuditorStudioView } from "./AuditorStudioView";
 describe("AuditorStudioView", () => {
   it("renders tier gate banner and updates live card preview when rates change", () => {
     render(<AuditorStudioView />);
-    expect(screen.getByText(/Tier Gate Eligibility/i)).toBeInTheDocument();
+    expect(screen.getByText(/Researcher Tier Gate/i)).toBeInTheDocument();
 
     const dailyInput = screen.getByLabelText(/Daily \(USDC\)/i);
     fireEvent.change(dailyInput, { target: { value: "2400" } });

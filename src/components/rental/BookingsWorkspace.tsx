@@ -580,12 +580,12 @@ export function BookingsWorkspace() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--vs-fg)]">
-                            Protocol Action · Fund Escrow (`POST /fund-escrow`)
+                            Protocol Action · Fund Booking Escrow
                           </p>
                           <p className="m-0 mt-0.5 text-xs text-[var(--vs-body)]">
-                            Submit a confirmed Base Sepolia (84532) chain event meeting{" "}
+                            Verify a Base Sepolia (84532) transaction meeting at least{" "}
                             <code className="vs-mono">
-                              amount &gt;= {activeEntry.booking.agreedPriceAtomic}
+                              {formatUsdcAtomic(activeEntry.booking.agreedPriceAtomic)}
                             </code>
                             .
                           </p>
@@ -745,7 +745,7 @@ export function BookingsWorkspace() {
                   {activeEntry.booking.status === "escrow_funded" && (
                     <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5 space-y-3">
                       <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--vs-fg)]">
-                        Auditor Action · Submit Delivery Proof (`POST /deliver`)
+                        Researcher Action · Submit Delivery Proof
                       </p>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
@@ -908,7 +908,7 @@ export function BookingsWorkspace() {
                   {activeEntry.booking.status === "completed" && !activeEntry.ratingStars && (
                     <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5 space-y-3">
                       <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--vs-fg)]">
-                        Protocol · Submit Engagement Rating (`POST /rating`)
+                        Protocol · Rate This Engagement
                       </p>
                       <div className="flex flex-wrap items-center gap-2">
                         {[1, 2, 3, 4, 5].map((star) => (
@@ -1013,7 +1013,7 @@ export function BookingsWorkspace() {
                     activeEntry.booking.status === "admin_review") && (
                     <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-amber-border)] bg-[var(--vs-amber-soft)] p-5 space-y-3">
                       <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--vs-amber)]">
-                        Admin Adjudication · Resolve (`POST /resolve`)
+                        Admin Adjudication · Resolve Escalation
                       </p>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <select
