@@ -1,0 +1,123 @@
+import type { RentalListing } from "./auditorRental";
+
+/**
+ * Sample listings clearly labeled for frontend review / preview mode when
+ * the Proof of Audits backend API has no live rows or is offline.
+ * Never persisted or presented as live backend records.
+ */
+export const SAMPLE_LISTINGS: RentalListing[] = [
+  {
+    id: "11111111-1111-4111-8111-111111111101",
+    auditorId: "22222222-2222-4222-8222-222222222201",
+    auditorUserId: "33333333-3333-4333-8333-333333333301",
+    headline: "Lead Invariant Architect & EVM Precision Hunter",
+    bio: "Specializes in cross-contract reentrancy, AMM rounding invariants, flash-loan accounting, and ERC-4626 vault share inflation defenses.",
+    specializations: ["DEX AMMs", "Lending & Collateral", "EigenLayer AVS", "Fixed-Point Math"],
+    serviceTypes: ["audit", "fix_implementation", "consultation", "code_review"],
+    tierSnapshot: 1,
+    scoreSnapshot: 985,
+    aggregateRating: 4.95,
+    ratingCount: 14,
+    status: "published",
+    publishedAt: "2026-11-18T10:00:00.000Z",
+    createdAt: "2026-11-18T10:00:00.000Z",
+    updatedAt: "2026-12-01T14:20:00.000Z",
+    rateCard: {
+      hourlyRateAtomic: "250000000",
+      dailyRateAtomic: "1800000000",
+      monthlyRateAtomic: "34000000000",
+    },
+  },
+  {
+    id: "11111111-1111-4111-8111-111111111102",
+    auditorId: "22222222-2222-4222-8222-222222222202",
+    auditorUserId: "33333333-3333-4333-8333-333333333302",
+    headline: "DeFi Oracle, Liquidation & Bridge Exit Reviewer",
+    bio: "Focuses on sequencer uptime feeds, stale oracle fallback paths, cross-chain message replay bounds, and collateral liquidation liveness.",
+    specializations: ["Oracle Feeds", "Lending Liquidations", "Cross-Chain Bridges", "Staking Rewards"],
+    serviceTypes: ["audit", "consultation", "code_review"],
+    tierSnapshot: 1,
+    scoreSnapshot: 942,
+    aggregateRating: 4.9,
+    ratingCount: 9,
+    status: "published",
+    publishedAt: "2026-11-20T09:30:00.000Z",
+    createdAt: "2026-11-20T09:30:00.000Z",
+    updatedAt: "2026-12-02T11:10:00.000Z",
+    rateCard: {
+      hourlyRateAtomic: "210000000",
+      dailyRateAtomic: "1550000000",
+      monthlyRateAtomic: "29000000000",
+    },
+  },
+  {
+    id: "11111111-1111-4111-8111-111111111103",
+    auditorId: "22222222-2222-4222-8222-222222222203",
+    auditorUserId: "33333333-3333-4333-8333-333333333303",
+    headline: "Stateful Foundry Invariant & Medusa Harness Engineer",
+    bio: "Builds property-based fuzzing suites, ghost-variable conservation handlers, and differential patch tests for post-audit fix verification.",
+    specializations: ["Foundry Invariants", "Medusa / Echidna", "ERC-4626", "Access Control"],
+    serviceTypes: ["fix_implementation", "code_review", "audit"],
+    tierSnapshot: 3,
+    scoreSnapshot: 740,
+    aggregateRating: 4.82,
+    ratingCount: 11,
+    status: "published",
+    publishedAt: "2026-11-22T12:15:00.000Z",
+    createdAt: "2026-11-22T12:15:00.000Z",
+    updatedAt: "2026-12-03T16:45:00.000Z",
+    rateCard: {
+      hourlyRateAtomic: "150000000",
+      dailyRateAtomic: "1100000000",
+      monthlyRateAtomic: "21000000000",
+    },
+  },
+  {
+    id: "11111111-1111-4111-8111-111111111104",
+    auditorId: "22222222-2222-4222-8222-222222222204",
+    auditorUserId: "33333333-3333-4333-8333-333333333304",
+    headline: "Account Abstraction, Permit2 & Governance Diff Specialist",
+    bio: "Fast turnaround PR diff audits for ERC-4337 EntryPoint integrations, EIP-712 domain separators, and timelocked proxy upgrades.",
+    specializations: ["ERC-4337", "EIP-712 / Permit2", "Governance & Timelocks", "UUPS Proxies"],
+    serviceTypes: ["code_review", "fix_implementation", "consultation"],
+    tierSnapshot: 3,
+    scoreSnapshot: 520,
+    aggregateRating: 4.75,
+    ratingCount: 6,
+    status: "published",
+    publishedAt: "2026-11-25T08:00:00.000Z",
+    createdAt: "2026-11-25T08:00:00.000Z",
+    updatedAt: "2026-12-04T09:05:00.000Z",
+    rateCard: {
+      hourlyRateAtomic: "120000000",
+      dailyRateAtomic: "880000000",
+      monthlyRateAtomic: null,
+    },
+  },
+  {
+    id: "11111111-1111-4111-8111-111111111105",
+    auditorId: "22222222-2222-4222-8222-222222222205",
+    auditorUserId: "33333333-3333-4333-8333-333333333305",
+    headline: "Pre-Deployment Diff & Regression Verification Sniper",
+    bio: "Targeted commit-hash diff reviews, storage-layout collision checks, and unit test gap coverage for fast-moving protocol sprints.",
+    specializations: ["Storage Layouts", "Solidity Diffs", "Gas & DoS Bounds", "Foundry Tests"],
+    serviceTypes: ["code_review", "fix_implementation"],
+    tierSnapshot: 4,
+    scoreSnapshot: 245,
+    aggregateRating: 4.7,
+    ratingCount: 4,
+    status: "published",
+    publishedAt: "2026-11-28T15:10:00.000Z",
+    createdAt: "2026-11-28T15:10:00.000Z",
+    updatedAt: "2026-12-05T13:30:00.000Z",
+    rateCard: {
+      hourlyRateAtomic: "85000000",
+      dailyRateAtomic: "620000000",
+      monthlyRateAtomic: null,
+    },
+  },
+];
+
+export function isSampleListingId(id: string): boolean {
+  return SAMPLE_LISTINGS.some((item) => item.id === id);
+}

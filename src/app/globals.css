@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+
+  /* 2026 Institutional Editorial & Warm Stone Palette (Ramp / Paradigm / Cal inspired) */
+  --vs-bg: #ffffff;
+  --vs-surface: #f5f4f0;
+  --vs-surface-2: #eceae3;
+  --vs-card: #ffffff;
+
+  /* High-Contrast Warm Charcoal Ink (WCAG AA/AAA verified on #ffffff & #f5f4f0) */
+  --vs-fg: #0c0a08;
+  --vs-body: #3d3a35;
+  --vs-muted: #6b675f;
+
+  /* Architectural 1px Hairline Rules & Interactive Control Borders */
+  --vs-rule: #e4e1d9;
+  --vs-rule-strong: #cbc6bb;
+  --vs-control-border: #8b867b;
+
+  /* Restrained Precision Cobalt & Semantic Ledger States */
+  --vs-accent: #1a47b8;
+  --vs-accent-hover: #14368e;
+  --vs-accent-soft: #eef3ff;
+  --vs-accent-border: #c5d4fc;
+  --vs-accent-ink: #173582;
+
+  --vs-emerald: #047857;
+  --vs-emerald-soft: #ecfdf5;
+  --vs-emerald-border: #a7f3d0;
+
+  --vs-amber: #92400e;
+  --vs-amber-soft: #fffbeb;
+  --vs-amber-border: #fde68a;
+
+  --vs-crimson: #b42318;
+  --vs-crimson-soft: #fef2f2;
+  --vs-crimson-border: #fecaca;
+
+  --vs-radius-sm: 6px;
+  --vs-radius-md: 10px;
+  --vs-radius-lg: 14px;
+  --vs-shadow-subtle: 0 1px 2px rgba(12, 10, 8, 0.04), 0 8px 24px -14px rgba(12, 10, 8, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--vs-bg);
+  color: var(--vs-fg);
+}
+
+body {
+  margin: 0;
+  background-color: var(--vs-bg);
+  color: var(--vs-fg);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  accent-color: var(--vs-accent);
+}
+
+.vs-display {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.vs-italic {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.vs-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.vs-fg {
+  color: var(--vs-fg);
+}
+
+.vs-body {
+  color: var(--vs-body);
+}
+
+.vs-muted {
+  color: var(--vs-muted);
+}
+
+.vs-focus:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--vs-accent);
+  outline-offset: 2px;
+}
+
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--vs-fg);
+  background-color: var(--vs-fg);
+  color: #ffffff;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.vs-btn:hover:not(:disabled) {
+  background-color: #26221e;
+  border-color: #26221e;
+}
+
+.vs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vs-btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--vs-accent);
+  background-color: var(--vs-accent);
+  color: #ffffff;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.vs-btn-accent:hover:not(:disabled) {
+  background-color: var(--vs-accent-hover);
+  border-color: var(--vs-accent-hover);
+}
+
+.vs-btn-accent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vs-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--vs-rule-strong);
+  background-color: #ffffff;
+  color: var(--vs-fg);
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(12, 10, 8, 0.04);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.vs-btn-secondary:hover:not(:disabled) {
+  background-color: var(--vs-surface);
+  border-color: var(--vs-control-border);
+}
+
+.vs-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vs-input {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--vs-rule-strong);
+  background-color: #ffffff;
+  color: var(--vs-fg);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.vs-input:hover:not(:disabled) {
+  border-color: var(--vs-control-border);
+}
+
+.vs-input:focus {
+  border-color: var(--vs-accent);
+  box-shadow: 0 0 0 3px rgba(26, 71, 184, 0.12);
+  outline: none;
+}
+
+.vs-link {
+  color: var(--vs-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, var(--vs-accent) 42%, transparent);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.vs-link:hover {
+  color: var(--vs-accent-hover);
+  text-decoration-color: var(--vs-accent-hover);
+}
+
+.vs-range {
+  width: 100%;
+  accent-color: var(--vs-accent);
+  cursor: pointer;
+}
+
+.vs-checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--vs-accent);
+  cursor: pointer;
+}
+
+.vs-hairline-grid {
+  display: grid;
+  gap: 1px;
+  background-color: var(--vs-rule);
+  border: 1px solid var(--vs-rule);
+}
+
+.vs-hairline-cell {
+  background-color: #ffffff;
+}
+
+.vs-blueprint-surface {
+  background-color: #faf9f6;
+  background-image:
+    linear-gradient(to right, rgba(12, 10, 8, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 10, 8, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.vs-bar-segment {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vs-bar-segment {
+    transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (forced-colors: active) {
+  .vs-hairline-grid,
+  .vs-btn,
+  .vs-btn-accent,
+  .vs-btn-secondary,
+  .vs-input {
+    border: 1px solid CanvasText;
+  }
+}
