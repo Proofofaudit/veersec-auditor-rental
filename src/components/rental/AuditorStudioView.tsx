@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { AlertTriangle, CheckCircle2, Loader2, Shield, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuthSession } from "@/components/auth/AuthSessionProvider";
-import { SectionHead, StatusPill } from "@/components/ui/Primitives";
+import { StatusPill } from "@/components/ui/Primitives";
 import { rentalApi } from "@/lib/api";
 import {
   MIN_LISTING_SCORE,
@@ -220,15 +220,7 @@ export function AuditorStudioView() {
   }
 
   return (
-    <div className="space-y-10">
-      <SectionHead
-        index="01"
-        eyebrow="Auditor Studio"
-        title="Publish availability & rate card."
-        titleMuted="Configure USDC pricing."
-        lead="Auditors with canonical Proof of Audits score >= 50 can publish rental listings, maintain hourly/daily/monthly USDC rates, and manage live visibility."
-      />
-
+    <div className="space-y-8">
       {/* Tier Gate Telemetry Card */}
       <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5 shadow-[var(--vs-shadow-subtle)]">
         <div className="flex flex-wrap items-center justify-between gap-4">

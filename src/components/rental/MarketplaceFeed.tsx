@@ -664,29 +664,17 @@ export function MarketplaceFeed({
                       {item.bio}
                     </p>
 
-                    {/* Specializations */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {item.specializations.map((spec) => (
-                        <span
-                          key={spec}
-                          className="vs-mono rounded border border-[var(--vs-rule)] bg-[var(--vs-bg)] px-2 py-0.5 text-[0.6875rem] text-[var(--vs-body)]"
-                        >
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
+                    {/* Focus Domains (clean typographic row instead of chip clutter) */}
+                    <p className="vs-mono m-0 mt-4 border-t border-[var(--vs-rule)] pt-3 text-[0.75rem] leading-relaxed text-[var(--vs-fg)]/85">
+                      {item.specializations.join(" · ")}
+                    </p>
 
-                    {/* Service Types */}
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {item.serviceTypes.map((st) => (
-                        <span
-                          key={st}
-                          className="vs-mono rounded border border-[var(--vs-ice-border)] bg-[var(--vs-ice-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--vs-ice)]"
-                        >
-                          {SERVICE_TYPE_META[st]?.shortLabel ?? st}
-                        </span>
-                      ))}
-                    </div>
+                    {/* Engagement Scopes */}
+                    <p className="vs-mono m-0 mt-2 text-[0.6875rem] text-[var(--vs-muted)]">
+                      {item.serviceTypes
+                        .map((st) => SERVICE_TYPE_META[st]?.shortLabel ?? st)
+                        .join(" / ")}
+                    </p>
                   </div>
 
                   {/* Rate Card Matrix & Footer CTA */}
@@ -746,6 +734,33 @@ export function MarketplaceFeed({
                 </article>
               );
             })}
+            {filtered.length % 3 === 2 && (
+              <article className="flex flex-col justify-between rounded-[var(--vs-radius-lg)] border border-dashed border-[var(--vs-rule-strong)] bg-[#0b0d12] p-6">
+                <div>
+                  <span className="vs-mono text-[0.6875rem] uppercase tracking-[0.14em] text-[var(--vs-accent-ink)]">
+                    Auditor Intake · Score &ge; 50
+                  </span>
+                  <h3 className="m-0 mt-4 text-[1.1875rem] font-semibold leading-snug tracking-tight text-[var(--vs-fg)]">
+                    Publish your own USDC rate card.
+                  </h3>
+                  <p className="m-0 mt-2.5 text-[0.875rem] leading-[1.6] text-[var(--vs-body)]">
+                    Verified Proof of Audits researchers (T1–T4) can open hourly, daily, or
+                    retainer windows backed by Base Sepolia custody and isolated client ratings.
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-3 border-t border-[var(--vs-rule)] pt-4">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="vs-mono text-[var(--vs-muted)]">Buyer fee markup</span>
+                    <span className="vs-mono font-medium text-[var(--vs-emerald)]">0%</span>
+                  </div>
+                  <Link href="/auditor" className="vs-btn-secondary w-full px-4 text-xs">
+                    Open Auditor Studio
+                    <Arrow size={13} />
+                  </Link>
+                </div>
+              </article>
+            )}
           </div>
         ))}
     </div>

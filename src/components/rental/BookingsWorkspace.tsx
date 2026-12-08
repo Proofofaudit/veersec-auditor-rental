@@ -17,7 +17,7 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useAuthSession } from "@/components/auth/AuthSessionProvider";
-import { SectionHead, StatusPill } from "@/components/ui/Primitives";
+import { StatusPill } from "@/components/ui/Primitives";
 import { rentalApi } from "@/lib/api";
 import {
   BOOKING_STAGE_LABELS,
@@ -286,34 +286,36 @@ export function BookingsWorkspace() {
   }
 
   return (
-    <div className="space-y-10">
-      <SectionHead
-        index="01"
-        eyebrow="Lifecycle Console"
-        title="Bookings, escrow & delivery settlement."
-        lead="Execute every state transition defined in auditorRentalRoutes.ts: chain-verified Base Sepolia escrow funding, proof-of-delivery submission, 7-day acceptance or dispute, rating, and admin escalation."
-        aside={
-          <div className="flex flex-wrap gap-2">
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--vs-rule)] pb-5">
+        <div>
+          <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--vs-muted)]">
+            Tracked Engagements ({entries.length})
+          </p>
+          <p className="m-0 mt-1 text-sm text-[var(--vs-body)]">
+            Chain-verified Base Sepolia escrow funding, delivery proof submission, 7-day acceptance or dispute, and rating.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handleLoadDemoSet}
+            className="vs-btn-secondary px-3.5 text-xs"
+          >
+            Load Preview Bookings
+          </button>
+          {entries.length > 0 && (
             <button
               type="button"
-              onClick={handleLoadDemoSet}
+              onClick={exportBookingsJson}
               className="vs-btn-secondary px-3.5 text-xs"
             >
-              Load Preview Bookings
+              <Download className="h-3.5 w-3.5" />
+              Export JSON
             </button>
-            {entries.length > 0 && (
-              <button
-                type="button"
-                onClick={exportBookingsJson}
-                className="vs-btn-secondary px-3.5 text-xs"
-              >
-                <Download className="h-3.5 w-3.5" />
-                Export JSON
-              </button>
-            )}
-          </div>
-        }
-      />
+          )}
+        </div>
+      </div>
 
       {/* Toolbar: Load by UUID + Status Filter + Escalate Stale (Admin) */}
       <div className="grid gap-4 rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-4 lg:grid-cols-12">

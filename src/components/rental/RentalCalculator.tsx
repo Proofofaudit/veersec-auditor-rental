@@ -306,7 +306,8 @@ export function RentalCalculator() {
               <div className="flex items-center justify-between gap-3 py-2.5">
                 <dt className="text-[var(--vs-muted)]">Rate snapshot</dt>
                 <dd className="vs-mono m-0 font-semibold text-[var(--vs-fg)]">
-                  {formatUsdcAtomic(computed.rateAtomic)} / {rateBasis.replace("ly", "")}
+                  {formatUsdcAtomic(computed.rateAtomic)} /{" "}
+                  {rateBasis === "hourly" ? "hr" : rateBasis === "daily" ? "day" : "mo"}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
