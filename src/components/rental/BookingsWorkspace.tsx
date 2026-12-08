@@ -290,8 +290,7 @@ export function BookingsWorkspace() {
       <SectionHead
         index="01"
         eyebrow="Lifecycle Console"
-        title="Bookings, escrow & delivery"
-        titleEm="settlement."
+        title="Bookings, escrow & delivery settlement."
         lead="Execute every state transition defined in auditorRentalRoutes.ts: chain-verified Base Sepolia escrow funding, proof-of-delivery submission, 7-day acceptance or dispute, rating, and admin escalation."
         aside={
           <div className="flex flex-wrap gap-2">
@@ -317,7 +316,7 @@ export function BookingsWorkspace() {
       />
 
       {/* Toolbar: Load by UUID + Status Filter + Escalate Stale (Admin) */}
-      <div className="grid gap-4 rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white p-4 lg:grid-cols-12">
+      <div className="grid gap-4 rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-4 lg:grid-cols-12">
         <form onSubmit={handleAddBookingById} className="flex gap-2 lg:col-span-5">
           <div className="relative flex-1">
             <Search
@@ -405,7 +404,7 @@ export function BookingsWorkspace() {
       )}
 
       {filteredEntries.length === 0 ? (
-        <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-8 shadow-[var(--vs-shadow-subtle)]">
+        <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-8 shadow-[var(--vs-shadow-subtle)]">
           <p className="vs-mono m-0 text-xs uppercase tracking-[0.12em] text-[var(--vs-muted)]">
             Empty Booking Ledger
           </p>
@@ -446,8 +445,8 @@ export function BookingsWorkspace() {
                   className={clsx(
                     "vs-focus w-full cursor-pointer rounded-[var(--vs-radius-md)] border p-4 text-left transition-colors",
                     selected
-                      ? "border-[var(--vs-accent)] bg-[var(--vs-accent-soft)]/50 shadow-sm"
-                      : "border-[var(--vs-rule-strong)] bg-white hover:bg-[var(--vs-surface)]",
+                      ? "border-[var(--vs-ice-border)] bg-[var(--vs-ice-soft)] shadow-sm"
+                      : "border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] hover:bg-[var(--vs-surface-2)]",
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -474,7 +473,7 @@ export function BookingsWorkspace() {
           {/* Right: Active Booking Lifecycle Detail */}
           {activeEntry && (
             <div className="space-y-6 lg:col-span-8">
-              <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-6 shadow-[var(--vs-shadow-subtle)]">
+              <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-6 shadow-[var(--vs-shadow-subtle)]">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--vs-rule)] pb-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -523,10 +522,10 @@ export function BookingsWorkspace() {
                           className={clsx(
                             "px-3 py-2.5",
                             current
-                              ? "bg-[var(--vs-accent-soft)] text-[var(--vs-accent-ink)]"
+                              ? "bg-[var(--vs-ice-soft)] text-[var(--vs-ice)]"
                               : reached
                                 ? "bg-[var(--vs-emerald-soft)] text-[var(--vs-emerald)]"
-                                : "bg-white text-[var(--vs-muted)]",
+                                : "bg-[#0b0d12] text-[var(--vs-muted)]",
                           )}
                         >
                           <span className="vs-mono block text-[0.625rem]">0{idx + 1}</span>
@@ -919,8 +918,8 @@ export function BookingsWorkspace() {
                             className={clsx(
                               "vs-mono inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs cursor-pointer",
                               ratingStars >= star
-                                ? "border-amber-400 bg-amber-50 text-amber-900"
-                                : "border-[var(--vs-rule-strong)] bg-white text-[var(--vs-muted)]",
+                                ? "border-[var(--vs-amber-border)] bg-[var(--vs-amber-soft)] text-[var(--vs-amber)]"
+                                : "border-[var(--vs-rule-strong)] bg-[var(--vs-bg)] text-[var(--vs-muted)]",
                             )}
                           >
                             <Star className="h-3 w-3 fill-current" />

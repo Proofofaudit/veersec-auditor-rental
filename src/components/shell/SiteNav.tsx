@@ -29,7 +29,7 @@ export function SiteNav() {
     : "Connect Wallet";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--vs-rule)] bg-white/[0.94] backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--vs-rule)] bg-[#08090c]/82 backdrop-blur-xl">
       <div className={`${HY_CONTAINER} flex h-16 items-center justify-between gap-6`}>
         <Link
           href="/"
@@ -41,9 +41,9 @@ export function SiteNav() {
           </span>
           <span
             aria-hidden="true"
-            className="hidden h-4 w-px bg-[var(--vs-rule-strong)] sm:inline-block"
+            className="hidden h-3.5 w-px bg-[var(--vs-rule-strong)] sm:inline-block"
           />
-          <span className="vs-mono hidden text-[0.75rem] font-medium text-[var(--vs-muted)] sm:inline">
+          <span className="vs-mono hidden text-[0.75rem] font-normal text-[var(--vs-muted)] sm:inline">
             Auditor Rental
           </span>
         </Link>
@@ -61,11 +61,17 @@ export function SiteNav() {
                 className={clsx(
                   "vs-focus relative rounded-md px-3.5 py-2 text-[0.875rem] font-medium no-underline transition-colors",
                   active
-                    ? "bg-[var(--vs-accent-soft)] text-[var(--vs-accent-ink)]"
-                    : "text-[var(--vs-body)] hover:bg-[var(--vs-surface)] hover:text-[var(--vs-fg)]",
+                    ? "text-[var(--vs-fg)]"
+                    : "text-[var(--vs-muted)] hover:text-[var(--vs-fg)]",
                 )}
               >
                 {item.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3.5 -bottom-[15px] h-px bg-[var(--vs-fg)]"
+                  />
+                )}
               </Link>
             );
           })}
@@ -75,15 +81,15 @@ export function SiteNav() {
           <button
             type="button"
             onClick={openAuthModal}
-            className="vs-btn-secondary hidden px-3.5 text-[0.8125rem] md:inline-flex"
+            className="vs-btn-secondary hidden min-h-9 px-3.5 text-[0.8125rem] md:inline-flex"
           >
-            <Wallet className="h-3.5 w-3.5 text-[var(--vs-accent)]" />
+            <Wallet className="h-3.5 w-3.5 text-[var(--vs-muted)]" />
             <span className="vs-mono text-[0.75rem]">{accountLabel}</span>
           </button>
 
           <Link
             href="/listings"
-            className="vs-btn hidden px-4 text-[0.8125rem] lg:inline-flex"
+            className="vs-btn hidden min-h-9 px-4 text-[0.8125rem] lg:inline-flex"
           >
             Book Slot
             <Arrow size={13} />
@@ -95,7 +101,7 @@ export function SiteNav() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setOpenForPath((cur) => (cur === pathname ? null : pathname))}
-            className="vs-focus inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--vs-rule-strong)] bg-white text-[var(--vs-fg)] md:hidden cursor-pointer"
+            className="vs-focus inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] text-[var(--vs-fg)] md:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -106,7 +112,7 @@ export function SiteNav() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-[var(--vs-rule)] bg-white px-5 py-4 md:hidden"
+          className="border-t border-[var(--vs-rule)] bg-[#0b0d12] px-5 py-4 md:hidden"
         >
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {NAV_LINKS.map((item) => {
@@ -122,8 +128,8 @@ export function SiteNav() {
                     className={clsx(
                       "vs-focus block rounded-md px-3 py-2.5 text-[0.9375rem] font-medium no-underline",
                       active
-                        ? "bg-[var(--vs-accent-soft)] text-[var(--vs-accent-ink)]"
-                        : "text-[var(--vs-fg)] hover:bg-[var(--vs-surface)]",
+                        ? "bg-[var(--vs-surface-2)] text-[var(--vs-fg)]"
+                        : "text-[var(--vs-body)] hover:bg-[var(--vs-surface)] hover:text-[var(--vs-fg)]",
                     )}
                   >
                     {item.label}
@@ -140,7 +146,7 @@ export function SiteNav() {
                 }}
                 className="vs-btn-secondary w-full justify-center px-4 text-sm"
               >
-                <Wallet className="h-4 w-4 text-[var(--vs-accent)]" />
+                <Wallet className="h-4 w-4 text-[var(--vs-muted)]" />
                 {accountLabel}
               </button>
               <Link

@@ -10,18 +10,23 @@ vi.mock("@/lib/api", () => ({
 import { MarketplaceFeed } from "./MarketplaceFeed";
 
 describe("MarketplaceFeed", () => {
-  it("shows onboarding state and switches cleanly into sample preview and table mode", async () => {
+  it("renders curated showcase roster while live registry onboards and supports live-only toggle and table mode", async () => {
     render(<MarketplaceFeed />);
     expect(
-      await screen.findByText(/No researchers have published live slots yet\./i),
-    ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Preview Sample Roster" }));
-    expect(
-      screen.getByText(/Lead Invariant Architect & EVM Precision Hunter/i),
+      await screen.findByText(/Lead Invariant Architect & EVM Precision Hunter/i),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Table/i }));
     expect(screen.getByRole("region", { name: /Verified Auditor Roster/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Filter live registry only/i }));
+    expect(
+      await screen.findByText(/No researchers have published live slots yet\./i),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Preview Sample Roster/i }));
+    expect(
+      screen.getByText(/Lead Invariant Architect & EVM Precision Hunter/i),
+    ).toBeInTheDocument();
   });
 });

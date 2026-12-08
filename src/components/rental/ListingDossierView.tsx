@@ -267,7 +267,7 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
   if (error || !listing) {
     return (
       <Section tone="surface">
-        <div className="mx-auto max-w-2xl rounded-[var(--vs-radius-lg)] border border-[var(--vs-crimson-border)] bg-white p-8">
+        <div className="mx-auto max-w-2xl rounded-[var(--vs-radius-lg)] border border-[var(--vs-crimson-border)] bg-[var(--vs-surface)] p-8">
           <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--vs-crimson)]">
             Listing Unavailable
           </p>
@@ -310,12 +310,12 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left: Dossier */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-6 sm:p-8 shadow-[var(--vs-shadow-subtle)]">
+            <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-6 sm:p-8 shadow-[var(--vs-shadow-subtle)]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--vs-rule)] pb-4">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="vs-mono inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] text-xs font-semibold text-[var(--vs-fg)]"
+                    className="vs-mono inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--vs-rule-strong)] bg-[var(--vs-surface-2)] text-xs font-semibold text-[var(--vs-fg)]"
                   >
                     {listing.headline
                       .replace(/[^a-zA-Z0-9\s]/g, " ")
@@ -333,7 +333,7 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
                 </div>
                 {listing.ratingCount > 0 ? (
                   <span className="vs-mono inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--vs-fg)]">
-                    <Star className="h-4 w-4 fill-amber-500 text-amber-500" />
+                    <Star className="h-4 w-4 fill-[var(--vs-amber)] text-[var(--vs-amber)]" />
                     {listing.aggregateRating.toFixed(2)} ({listing.ratingCount} completed reviews)
                   </span>
                 ) : (
@@ -431,7 +431,7 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
 
           {/* Right: Sticky Booking Checkout */}
           <div className="lg:col-span-5">
-            <div className="sticky top-24 rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-6 shadow-[var(--vs-shadow-subtle)]">
+            <div className="sticky top-24 rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-6 shadow-[var(--vs-shadow-subtle)]">
               <div className="flex items-center justify-between border-b border-[var(--vs-rule)] pb-3.5">
                 <div>
                   <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--vs-muted)]">
@@ -526,7 +526,7 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
                   </div>
 
                   {showCreateProtocol && (
-                    <div className="rounded-md border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-3 space-y-2.5">
+                    <div className="rounded-md border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-3 space-y-2.5">
                       <p className="vs-mono m-0 text-[0.6875rem] font-semibold uppercase text-[var(--vs-fg)]">
                         Quick Register Protocol (`POST /api/protocols`)
                       </p>
@@ -593,10 +593,10 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
                               className={clsx(
                                 "vs-focus vs-mono rounded border py-2 text-[0.6875rem] font-medium capitalize transition-colors",
                                 !enabled
-                                  ? "cursor-not-allowed border-[var(--vs-rule)] bg-[var(--vs-surface)] text-[var(--vs-muted)] opacity-45"
+                                  ? "cursor-not-allowed border-[var(--vs-rule)] bg-[var(--vs-bg)] text-[var(--vs-muted)] opacity-45"
                                   : selected
-                                    ? "cursor-pointer border-[var(--vs-fg)] bg-[var(--vs-fg)] text-white"
-                                    : "cursor-pointer border-[var(--vs-rule-strong)] bg-white text-[var(--vs-body)]",
+                                    ? "cursor-pointer border-white/75 bg-[var(--vs-fg)] text-[#08090c] font-semibold"
+                                    : "cursor-pointer border-[var(--vs-rule-strong)] bg-[var(--vs-surface-2)] text-[var(--vs-body)] hover:text-[var(--vs-fg)]",
                               )}
                             >
                               {basis}

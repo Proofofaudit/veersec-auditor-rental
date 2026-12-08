@@ -14,8 +14,8 @@ export default function BookingsPage() {
     <>
       <PageHeader
         eyebrow="Escrow Settlement Console"
-        title="Manage active"
-        titleEm="bookings."
+        title="Bookings & escrow ledger."
+        titleMuted="Base Sepolia state tracking."
         lead="Track slot reservations, verify Base Sepolia (84532) chain events into held escrow, submit proof of delivery, and settle funds across Protocol, Auditor, and Admin roles."
         layout="stacked"
         tone="surface"

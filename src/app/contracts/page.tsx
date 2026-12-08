@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Arrow, PageHeader, ResponsiveTableRegion, Section, SectionHead } from "@/components/ui/Primitives";
+import {
+  Arrow,
+  PageHeader,
+  ResponsiveTableRegion,
+  Section,
+  SectionHead,
+} from "@/components/ui/Primitives";
 import { ACCEPTANCE_WINDOW_SECONDS, MIN_LISTING_SCORE, RENTAL_CHAIN_ID } from "@/lib/auditorRental";
 
 export const metadata: Metadata = {
@@ -44,8 +50,8 @@ export default function ContractsPage() {
     <>
       <PageHeader
         eyebrow="Technical Specification"
-        title="Escrow, schema & policy"
-        titleEm="architecture."
+        title="Escrow, schema & policy architecture."
+        titleMuted="M121 invariants & guards."
         lead="Complete contract and backend invariant specification backing VeerSec Auditor Rental across PostgreSQL 121_auditor_rental.sql, Fastify route guards, and Base Sepolia (84532)."
         layout="stacked"
         tone="surface"
@@ -68,8 +74,7 @@ export default function ContractsPage() {
           id="invariants-title"
           index="01"
           eyebrow="Schema & Invariants"
-          title="Ten PostgreSQL tables & hard"
-          titleEm="constraints."
+          title="Ten PostgreSQL tables & hard constraints."
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
@@ -77,7 +82,7 @@ export default function ContractsPage() {
             <ResponsiveTableRegion label="Auditor Rental PostgreSQL tables">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface)]">
+                  <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface-2)]">
                     <th className="vs-mono px-4 py-3 uppercase tracking-[0.08em] text-[var(--vs-muted)]">
                       Table
                     </th>
@@ -88,7 +93,7 @@ export default function ContractsPage() {
                 </thead>
                 <tbody className="divide-y divide-[var(--vs-rule)]">
                   {TABLES.map((t) => (
-                    <tr key={t.name}>
+                    <tr key={t.name} className="hover:bg-white/[0.02]">
                       <td className="vs-mono whitespace-nowrap px-4 py-2.5 font-semibold text-[var(--vs-fg)]">
                         {t.name}
                       </td>
@@ -105,7 +110,7 @@ export default function ContractsPage() {
               <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--vs-fg)]">
                 Non-Overlap Exclusion
               </p>
-              <pre className="vs-mono m-0 mt-3 overflow-x-auto rounded border border-[var(--vs-rule)] bg-white p-3 text-[0.6875rem] leading-relaxed text-[var(--vs-fg)]">
+              <pre className="vs-mono m-0 mt-3 overflow-x-auto rounded border border-[var(--vs-rule)] bg-[#08090c] p-3.5 text-[0.6875rem] leading-relaxed text-[var(--vs-ice)]">
 {`ALTER TABLE auditor_rental_bookings
   ADD CONSTRAINT no_overlap_active_booking
   EXCLUDE USING gist (
@@ -117,16 +122,16 @@ export default function ContractsPage() {
               </pre>
             </div>
 
-            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white p-5">
+            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5">
               <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--vs-fg)]">
                 Child-Product Escalation Worker
               </p>
               <p className="m-0 mt-2 text-xs leading-relaxed text-[var(--vs-body)]">
-                An independent scheduler process (<code className="vs-mono">products/auditor-rental</code>)
-                periodically invokes <code className="vs-mono">POST /api/auditor-rental/escalate-stale</code>{" "}
+                An independent scheduler process (<code className="vs-mono text-[var(--vs-fg)]">products/auditor-rental</code>)
+                periodically invokes <code className="vs-mono text-[var(--vs-fg)]">POST /api/auditor-rental/escalate-stale</code>{" "}
                 with Bearer + CSRF double-submit auth. Stale deliveries past{" "}
-                <code className="vs-mono">acceptance_deadline</code> transition to{" "}
-                <code className="vs-mono">admin_review</code> and never auto-release funds.
+                <code className="vs-mono text-[var(--vs-fg)]">acceptance_deadline</code> transition to{" "}
+                <code className="vs-mono text-[var(--vs-fg)]">admin_review</code> and never auto-release funds.
               </p>
             </div>
           </div>
@@ -138,8 +143,7 @@ export default function ContractsPage() {
           id="routes-title"
           index="02"
           eyebrow="API Surface"
-          title="Fastify endpoints & role"
-          titleEm="gates."
+          title="Fastify endpoints & role gates."
           lead="Proxied same-origin via /_backend/* with HttpOnly JWT session cookies and veersec_csrf header protection."
         />
 
@@ -147,7 +151,7 @@ export default function ContractsPage() {
           <ResponsiveTableRegion label="Auditor Rental API routes">
             <table className="w-full min-w-[48rem] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface)]">
+                <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface-2)]">
                   <th className="vs-mono px-4 py-3 uppercase tracking-[0.08em] text-[var(--vs-muted)]">
                     Method
                   </th>
@@ -162,10 +166,10 @@ export default function ContractsPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--vs-rule)] bg-white">
+              <tbody className="divide-y divide-[var(--vs-rule)] bg-[var(--vs-surface)]">
                 {API_ENDPOINTS.map((ep) => (
-                  <tr key={`${ep.method}:${ep.path}`}>
-                    <td className="vs-mono whitespace-nowrap px-4 py-2.5 font-semibold text-[var(--vs-accent-ink)]">
+                  <tr key={`${ep.method}:${ep.path}`} className="hover:bg-white/[0.02]">
+                    <td className="vs-mono whitespace-nowrap px-4 py-2.5 font-semibold text-[var(--vs-ice)]">
                       {ep.method}
                     </td>
                     <td className="vs-mono whitespace-nowrap px-4 py-2.5 text-[var(--vs-fg)]">

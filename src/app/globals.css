@@ -3,47 +3,54 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* 2026 Institutional Editorial & Warm Stone Palette (Ramp / Paradigm / Cal inspired) */
-  --vs-bg: #ffffff;
-  --vs-surface: #f5f4f0;
-  --vs-surface-2: #eceae3;
-  --vs-card: #ffffff;
+  /* 2026 Calibrated Obsidian Palette (Linear / Cantina / Institutional Security) */
+  --vs-bg: #08090c;
+  --vs-surface: #0e1015;
+  --vs-surface-2: #141720;
+  --vs-surface-3: #1b1f2b;
+  --vs-card: #0e1015;
 
-  /* High-Contrast Warm Charcoal Ink (WCAG AA/AAA verified on #ffffff & #f5f4f0) */
-  --vs-fg: #0c0a08;
-  --vs-body: #3d3a35;
-  --vs-muted: #6b675f;
+  /* Crisp Titanium Ink Hierarchy */
+  --vs-fg: #f4f5f7;
+  --vs-body: #a1a8b6;
+  --vs-muted: #687080;
 
-  /* Architectural 1px Hairline Rules & Interactive Control Borders */
-  --vs-rule: #e4e1d9;
-  --vs-rule-strong: #cbc6bb;
-  --vs-control-border: #8b867b;
+  /* Precision Hairlines & Interactive Borders */
+  --vs-rule: rgba(255, 255, 255, 0.08);
+  --vs-rule-strong: rgba(255, 255, 255, 0.14);
+  --vs-control-border: rgba(255, 255, 255, 0.25);
 
-  /* Restrained Precision Cobalt & Semantic Ledger States */
-  --vs-accent: #1a47b8;
-  --vs-accent-hover: #14368e;
-  --vs-accent-soft: #eef3ff;
-  --vs-accent-border: #c5d4fc;
-  --vs-accent-ink: #173582;
+  /* Signature Signal Vermillion (surgical focal highlights only) */
+  --vs-accent: #e8553a;
+  --vs-accent-hover: #f2684e;
+  --vs-accent-soft: rgba(232, 85, 58, 0.12);
+  --vs-accent-border: rgba(232, 85, 58, 0.34);
+  --vs-accent-ink: #ff9480;
 
-  --vs-emerald: #047857;
-  --vs-emerald-soft: #ecfdf5;
-  --vs-emerald-border: #a7f3d0;
+  /* Semantic Telemetry States */
+  --vs-emerald: #34d399;
+  --vs-emerald-soft: rgba(16, 185, 129, 0.12);
+  --vs-emerald-border: rgba(52, 211, 153, 0.28);
 
-  --vs-amber: #92400e;
-  --vs-amber-soft: #fffbeb;
-  --vs-amber-border: #fde68a;
+  --vs-amber: #fbbf24;
+  --vs-amber-soft: rgba(245, 158, 11, 0.12);
+  --vs-amber-border: rgba(251, 191, 36, 0.28);
 
-  --vs-crimson: #b42318;
-  --vs-crimson-soft: #fef2f2;
-  --vs-crimson-border: #fecaca;
+  --vs-crimson: #f87171;
+  --vs-crimson-soft: rgba(239, 68, 68, 0.12);
+  --vs-crimson-border: rgba(248, 113, 113, 0.3);
+
+  /* Technical Ice Ink for Chain / Proof Identifiers */
+  --vs-ice: #8bb4ff;
+  --vs-ice-soft: rgba(139, 180, 255, 0.1);
+  --vs-ice-border: rgba(139, 180, 255, 0.24);
 
   --vs-radius-sm: 6px;
   --vs-radius-md: 10px;
   --vs-radius-lg: 14px;
-  --vs-shadow-subtle: 0 1px 2px rgba(12, 10, 8, 0.04), 0 8px 24px -14px rgba(12, 10, 8, 0.08);
+  --vs-shadow-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 50px -24px rgba(0, 0, 0, 0.78);
 }
 
 *,
@@ -71,15 +78,8 @@ body {
 
 .vs-display {
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   font-weight: 600;
-}
-
-.vs-italic {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
 }
 
 .vs-mono {
@@ -106,10 +106,12 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--vs-accent);
+  outline: 2px solid var(--vs-ice);
   outline-offset: 2px;
 }
 
+@layer components {
+/* Titanium Primary Action */
 .vs-btn {
   display: inline-flex;
   align-items: center;
@@ -117,25 +119,27 @@ summary:focus-visible {
   gap: 0.5rem;
   min-height: 40px;
   border-radius: 8px;
-  border: 1px solid var(--vs-fg);
-  background-color: var(--vs-fg);
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background-color: #f4f5f7;
+  color: #08090c;
   font-weight: 550;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .vs-btn:hover:not(:disabled) {
-  background-color: #26221e;
-  border-color: #26221e;
+  background-color: #ffffff;
+  border-color: #ffffff;
 }
 
 .vs-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
+/* Vermillion Precision Dispatch Button */
 .vs-btn-accent {
   display: inline-flex;
   align-items: center;
@@ -143,25 +147,27 @@ summary:focus-visible {
   gap: 0.5rem;
   min-height: 40px;
   border-radius: 8px;
-  border: 1px solid var(--vs-accent);
+  border: 1px solid rgba(255, 130, 105, 0.45);
   background-color: var(--vs-accent);
   color: #ffffff;
   font-weight: 550;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 20px -10px rgba(232, 85, 58, 0.65);
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .vs-btn-accent:hover:not(:disabled) {
   background-color: var(--vs-accent-hover);
-  border-color: var(--vs-accent-hover);
+  border-color: rgba(255, 160, 140, 0.6);
 }
 
 .vs-btn-accent:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
+/* Smoked Glass Secondary Action */
 .vs-btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -170,22 +176,22 @@ summary:focus-visible {
   min-height: 40px;
   border-radius: 8px;
   border: 1px solid var(--vs-rule-strong);
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.04);
   color: var(--vs-fg);
-  font-weight: 550;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(12, 10, 8, 0.04);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .vs-btn-secondary:hover:not(:disabled) {
-  background-color: var(--vs-surface);
+  background-color: rgba(255, 255, 255, 0.08);
   border-color: var(--vs-control-border);
 }
 
 .vs-btn-secondary:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -194,11 +200,15 @@ summary:focus-visible {
   min-height: 40px;
   border-radius: 8px;
   border: 1px solid var(--vs-rule-strong);
-  background-color: #ffffff;
+  background-color: var(--vs-surface-2);
   color: var(--vs-fg);
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.vs-input::placeholder {
+  color: var(--vs-muted);
 }
 
 .vs-input:hover:not(:disabled) {
@@ -206,23 +216,25 @@ summary:focus-visible {
 }
 
 .vs-input:focus {
-  border-color: var(--vs-accent);
-  box-shadow: 0 0 0 3px rgba(26, 71, 184, 0.12);
+  border-color: var(--vs-ice);
+  background-color: var(--vs-surface-3);
+  box-shadow: 0 0 0 3px rgba(139, 180, 255, 0.14);
   outline: none;
 }
 
 .vs-link {
-  color: var(--vs-accent);
+  color: var(--vs-fg);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in oklab, var(--vs-accent) 42%, transparent);
+  text-underline-offset: 0.24em;
+  text-decoration-color: rgba(255, 255, 255, 0.32);
   transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 .vs-link:hover {
-  color: var(--vs-accent-hover);
-  text-decoration-color: var(--vs-accent-hover);
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
 }
 
 .vs-range {
@@ -246,15 +258,22 @@ summary:focus-visible {
 }
 
 .vs-hairline-cell {
-  background-color: #ffffff;
+  background-color: var(--vs-surface);
+}
+
+.vs-workbench-frame {
+  background: linear-gradient(180deg, rgba(20, 23, 32, 0.94) 0%, rgba(12, 14, 19, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 32px 80px -24px rgba(0, 0, 0, 0.9);
 }
 
 .vs-blueprint-surface {
-  background-color: #faf9f6;
+  background-color: #0b0d12;
   background-image:
-    linear-gradient(to right, rgba(12, 10, 8, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(12, 10, 8, 0.03) 1px, transparent 1px);
-  background-size: 24px 24px;
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .vs-bar-segment {

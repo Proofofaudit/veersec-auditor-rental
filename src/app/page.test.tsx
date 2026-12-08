@@ -10,14 +10,14 @@ vi.mock("@/lib/api", () => ({
 import HomePage from "./page";
 
 describe("VeerSec Auditor Rental HomePage", () => {
-  it("renders Auditor Rental hero, dual audience tabs, roster, and excludes ETHSecurity Intelligence copy", async () => {
+  it("renders Auditor Rental hero, showcase roster, dual audience tabs, and excludes ETHSecurity Intelligence copy", async () => {
     const { container } = render(<HomePage />);
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /Book vetted auditors on/i }),
+      screen.getByRole("heading", { level: 1, name: /Book vetted auditors on escrow\./i }),
     ).toBeInTheDocument();
     expect(
-      await screen.findByText(/No researchers have published live slots yet\./i),
+      await screen.findByText(/Lead Invariant Architect & EVM Precision Hunter/i),
     ).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /For Protocols/i })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /For Auditors/i })).toBeInTheDocument();

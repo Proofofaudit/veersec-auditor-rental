@@ -11,6 +11,8 @@ describe("DualAudienceSection", () => {
     expect(screen.getByText(/Upfront funded escrow before work starts/i)).toBeInTheDocument();
     expect(screen.getByText(/Core bug-finding tier stays isolated/i)).toBeInTheDocument();
 
-    expect(screen.getByText(/Traditional audit retainers vs\./i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Traditional audit retainers vs\. VeerSec Auditor Rental/i),
+    ).toBeInTheDocument();
   });
 });

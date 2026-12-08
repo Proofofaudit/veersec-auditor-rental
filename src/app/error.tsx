@@ -11,9 +11,9 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <section className="bg-[var(--vs-surface)] py-20">
+    <section className="bg-[var(--vs-bg)] py-20">
       <div className={HY_CONTAINER}>
-        <div className="max-w-2xl rounded-[var(--vs-radius-lg)] border border-[var(--vs-crimson-border)] bg-white p-8 shadow-[var(--vs-shadow-subtle)]">
+        <div className="max-w-2xl rounded-[var(--vs-radius-lg)] border border-[var(--vs-crimson-border)] bg-[var(--vs-surface)] p-8 shadow-[var(--vs-shadow-subtle)]">
           <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--vs-crimson)]">
             Runtime Error
           </p>

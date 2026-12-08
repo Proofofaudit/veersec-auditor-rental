@@ -210,10 +210,10 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="auth-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-md overflow-hidden rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-[var(--vs-rule)] bg-[var(--vs-surface)] px-5 py-4">
+          <div className="vs-workbench-frame w-full max-w-md overflow-hidden rounded-[var(--vs-radius-lg)]">
+            <div className="flex items-center justify-between border-b border-[var(--vs-rule)] bg-[var(--vs-surface-2)] px-5 py-4">
               <div>
                 <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--vs-muted)]">
                   Proof of Audits Session
@@ -226,7 +226,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
                 type="button"
                 onClick={() => setAuthModalOpen(false)}
                 aria-label="Close sign-in dialog"
-                className="vs-focus inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--vs-rule-strong)] bg-white text-[var(--vs-fg)] cursor-pointer"
+                className="vs-focus inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] text-[var(--vs-fg)] hover:bg-[var(--vs-surface-3)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -235,10 +235,10 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
             <div className="p-5">
               {user ? (
                 <div className="space-y-4">
-                  <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-4">
+                  <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-4">
                     <div className="flex items-center justify-between gap-2">
                       <span className="vs-mono text-xs text-[var(--vs-muted)]">Role</span>
-                      <span className="vs-mono rounded bg-[var(--vs-accent-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--vs-accent-ink)]">
+                      <span className="vs-mono rounded border border-[var(--vs-ice-border)] bg-[var(--vs-ice-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--vs-ice)]">
                         {user.role}
                       </span>
                     </div>
@@ -282,7 +282,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
                 <div className="space-y-4">
                   <div
                     role="tablist"
-                    className="grid grid-cols-2 rounded-lg border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-1"
+                    className="grid grid-cols-2 rounded-lg border border-[var(--vs-rule)] bg-[var(--vs-bg)] p-1"
                   >
                     <button
                       type="button"
@@ -294,7 +294,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
                       }}
                       className={`vs-mono rounded-md py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                         mode === "wallet"
-                          ? "bg-white text-[var(--vs-fg)] shadow-sm"
+                          ? "bg-[var(--vs-surface-3)] text-[var(--vs-fg)]"
                           : "text-[var(--vs-muted)] hover:text-[var(--vs-fg)]"
                       }`}
                     >
@@ -310,7 +310,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
                       }}
                       className={`vs-mono rounded-md py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                         mode === "email"
-                          ? "bg-white text-[var(--vs-fg)] shadow-sm"
+                          ? "bg-[var(--vs-surface-3)] text-[var(--vs-fg)]"
                           : "text-[var(--vs-muted)] hover:text-[var(--vs-fg)]"
                       }`}
                     >

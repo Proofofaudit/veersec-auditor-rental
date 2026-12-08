@@ -14,8 +14,8 @@ export default function ListingsPage() {
     <>
       <PageHeader
         eyebrow="Marketplace Directory"
-        title="Verified auditor"
-        titleEm="roster."
+        title="Verified auditor roster."
+        titleMuted="Filter by tier, domain & rate."
         lead="Search by domain specialization, tier threshold, score floor, and service scope. Select any researcher to inspect their rate card and reserve a non-overlapping Base Sepolia escrow slot."
         layout="stacked"
         tone="surface"

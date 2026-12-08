@@ -104,8 +104,8 @@ export function RentalCalculator() {
                     className={clsx(
                       "vs-focus cursor-pointer rounded-[var(--vs-radius-md)] border p-3 text-left transition-colors",
                       active
-                        ? "border-[var(--vs-accent)] bg-[var(--vs-accent-soft)]"
-                        : "border-[var(--vs-rule)] bg-[var(--vs-surface)] hover:border-[var(--vs-rule-strong)] hover:bg-white",
+                        ? "border-[var(--vs-accent-border)] bg-[var(--vs-accent-soft)] text-[var(--vs-fg)]"
+                        : "border-[var(--vs-rule)] bg-[var(--vs-surface-2)] text-[var(--vs-body)] hover:border-[var(--vs-rule-strong)] hover:text-[var(--vs-fg)]",
                     )}
                   >
                     <p className="m-0 text-sm font-semibold text-[var(--vs-fg)]">
@@ -122,7 +122,7 @@ export function RentalCalculator() {
 
           {/* Rate Basis & Duration */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-4">
+            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-4">
               <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.1em] text-[var(--vs-muted)]">
                 Rate basis
               </p>
@@ -138,8 +138,8 @@ export function RentalCalculator() {
                       className={clsx(
                         "vs-focus vs-mono cursor-pointer rounded-md border py-2 text-xs font-medium capitalize transition-colors",
                         selected
-                          ? "border-[var(--vs-fg)] bg-[var(--vs-fg)] text-white"
-                          : "border-[var(--vs-rule-strong)] bg-white text-[var(--vs-body)] hover:text-[var(--vs-fg)]",
+                          ? "border-white/75 bg-[var(--vs-fg)] text-[#08090c] font-semibold"
+                          : "border-[var(--vs-rule-strong)] bg-[var(--vs-bg)] text-[var(--vs-body)] hover:text-[var(--vs-fg)]",
                       )}
                     >
                       {basis}
@@ -149,7 +149,7 @@ export function RentalCalculator() {
               </div>
             </div>
 
-            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-4">
+            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-4">
               <label
                 htmlFor="calc-start-time"
                 className="vs-mono block text-[0.6875rem] uppercase tracking-[0.1em] text-[var(--vs-muted)]"
@@ -168,7 +168,7 @@ export function RentalCalculator() {
 
           {/* Unit Rate & Duration Sliders */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-4">
+            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-4">
               <div className="flex items-baseline justify-between gap-2">
                 <label
                   htmlFor="calc-unit-rate"
@@ -196,7 +196,7 @@ export function RentalCalculator() {
               </div>
             </div>
 
-            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-4">
+            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-4">
               <div className="flex items-baseline justify-between gap-2">
                 <label
                   htmlFor="calc-duration-units"
@@ -204,7 +204,7 @@ export function RentalCalculator() {
                 >
                   Duration units
                 </label>
-                <span className="vs-mono text-sm font-semibold text-[var(--vs-accent)]">
+                <span className="vs-mono text-sm font-semibold text-[var(--vs-accent-ink)]">
                   {computed.safeUnits}{" "}
                   {rateBasis === "hourly"
                     ? computed.safeUnits === 1
@@ -237,7 +237,7 @@ export function RentalCalculator() {
           </div>
 
           {/* Tier Gate Slider */}
-          <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-4">
+          <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="calc-score-gate"
@@ -275,25 +275,25 @@ export function RentalCalculator() {
           </div>
         </div>
 
-        {/* Output Panel */}
-        <div className="flex flex-col justify-between rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white p-5 lg:col-span-5">
+        {/* Output Terminal Panel */}
+        <div className="flex flex-col justify-between rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[#08090c] p-6 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between gap-2 border-b border-[var(--vs-rule)] pb-3">
               <span className="vs-mono text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--vs-muted)]">
                 Deterministic Escrow Output
               </span>
-              <span className="vs-mono rounded border border-[var(--vs-accent-border)] bg-[var(--vs-accent-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--vs-accent-ink)]">
+              <span className="vs-mono rounded border border-[var(--vs-ice-border)] bg-[var(--vs-ice-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--vs-ice)]">
                 {SERVICE_TYPE_META[serviceType].shortLabel}
               </span>
             </div>
 
-            <div className="mt-4">
+            <div className="mt-5">
               <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.1em] text-[var(--vs-muted)]">
                 Required escrow deposit
               </p>
               <p
                 data-testid="calculator-total-usdc"
-                className="vs-mono m-0 mt-1 text-[2rem] font-semibold tracking-tight text-[var(--vs-fg)]"
+                className="vs-mono m-0 mt-1 text-[2.25rem] font-semibold tracking-tight text-[var(--vs-fg)]"
               >
                 {formatUsdcAtomic(computed.totalAtomic)}
               </p>
@@ -302,7 +302,7 @@ export function RentalCalculator() {
               </p>
             </div>
 
-            <dl className="m-0 mt-5 divide-y divide-[var(--vs-rule)] border-t border-[var(--vs-rule)] text-xs">
+            <dl className="m-0 mt-6 divide-y divide-[var(--vs-rule)] border-t border-[var(--vs-rule)] text-xs">
               <div className="flex items-center justify-between gap-3 py-2.5">
                 <dt className="text-[var(--vs-muted)]">Rate snapshot</dt>
                 <dd className="vs-mono m-0 font-semibold text-[var(--vs-fg)]">
@@ -323,16 +323,16 @@ export function RentalCalculator() {
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
                 <dt className="text-[var(--vs-muted)]">Max acceptance deadline</dt>
-                <dd className="vs-mono m-0 text-[var(--vs-accent-ink)]">
+                <dd className="vs-mono m-0 text-[var(--vs-ice)]">
                   +7d ({computed.deadline.toISOString().slice(0, 10)})
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="mt-5 space-y-2 border-t border-[var(--vs-rule)] pt-4">
+          <div className="mt-6 space-y-2 border-t border-[var(--vs-rule)] pt-4">
             <div className="flex items-start gap-2 text-xs text-[var(--vs-body)]">
-              <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[var(--vs-accent)]" />
+              <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[var(--vs-emerald)]" />
               <span>
                 Active bookings (`escrow_funded`, `delivered`, `completed`) enforce non-overlapping
                 PostgreSQL GiST range locks per auditor.
@@ -342,7 +342,7 @@ export function RentalCalculator() {
               <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--vs-muted)]" />
               <span>
                 If delivery passes the 7-day acceptance deadline unacted, the scheduler escalates to{" "}
-                <code className="vs-mono">admin_review</code> without auto-release.
+                <code className="vs-mono text-[var(--vs-fg)]">admin_review</code> without auto-release.
               </span>
             </div>
           </div>

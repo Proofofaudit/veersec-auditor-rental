@@ -68,7 +68,7 @@ export function MarketplaceFeed({
   const [totalLive, setTotalLive] = useState<number>(0);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorMessage, setErrorMessage] = useState("");
-  const [previewSample, setPreviewSample] = useState<boolean>(false);
+  const [showLiveOnly, setShowLiveOnly] = useState<boolean>(false);
 
   const [serviceFilter, setServiceFilter] = useState<"" | ServiceType>("");
   const [minTier, setMinTier] = useState<string>("");
@@ -126,7 +126,11 @@ export function MarketplaceFeed({
     };
   }, [serviceFilter, minTier, minScore]);
 
-  const activeSource = previewSample ? SAMPLE_LISTINGS : liveListings;
+  // Display live registry listings immediately when present; while live listings are onboarding,
+  // default cleanly into the interactive Showcase Roster instead of showing an empty dead box.
+  const usingShowcaseFallback =
+    allowPreviewToggle && !showLiveOnly && liveListings.length === 0 && status !== "loading";
+  const activeSource = usingShowcaseFallback ? SAMPLE_LISTINGS : liveListings;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -158,61 +162,76 @@ export function MarketplaceFeed({
 
   return (
     <div className="space-y-6">
-      {previewSample && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--vs-radius-md)] border border-[var(--vs-amber-border)] bg-[var(--vs-amber-soft)] px-4 py-3 text-sm text-[var(--vs-amber)]">
-          <div className="flex items-center gap-2.5">
-            <Eye className="h-4 w-4 shrink-0" />
-            <span>
-              <strong>Sample Roster Preview</strong> — Browsing 5 illustrative security researcher
-              profiles locally while live listings are onboarding.
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setPreviewSample(false);
-              setCompareIds([]);
-              void loadListings();
-            }}
-            className="vs-btn-secondary min-h-8 px-3 text-xs"
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-            Return to Live Registry
-          </button>
-        </div>
-      )}
-
       {/* Filter & View Bar */}
-      <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white p-4 shadow-[var(--vs-shadow-subtle)]">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div
-            className="flex flex-wrap items-center gap-1.5"
-            role="group"
-            aria-label="Filter by engagement intent"
-          >
-            {INTENT_FILTERS.map((item) => {
-              const active = serviceFilter === item.id;
-              return (
-                <button
-                  key={item.label}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setServiceFilter(item.id)}
-                  className={clsx(
-                    "vs-focus cursor-pointer rounded-full border px-3.5 py-1.5 text-[0.75rem] font-medium transition-colors",
-                    active
-                      ? "border-[var(--vs-fg)] bg-[var(--vs-fg)] text-white"
-                      : "border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] text-[var(--vs-body)] hover:border-[var(--vs-control-border)] hover:text-[var(--vs-fg)]",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+      <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-4 sm:p-5">
+        <div className="flex flex-col gap-4">
+          {/* Engagement Intent Pills */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label="Filter by engagement intent"
+            >
+              {INTENT_FILTERS.map((item) => {
+                const active = serviceFilter === item.id;
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setServiceFilter(item.id)}
+                    className={clsx(
+                      "vs-focus cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[0.75rem] font-medium transition-colors",
+                      active
+                        ? "border-white/75 bg-[var(--vs-fg)] text-[#08090c]"
+                        : "border-[var(--vs-rule)] bg-[var(--vs-surface-2)] text-[var(--vs-body)] hover:border-[var(--vs-rule-strong)] hover:text-[var(--vs-fg)]",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              role="group"
+              aria-label="Roster layout view"
+              className="inline-flex rounded-lg border border-[var(--vs-rule)] bg-[#08090c] p-0.5"
+            >
+              <button
+                type="button"
+                aria-pressed={viewMode === "cards"}
+                onClick={() => setViewMode("cards")}
+                className={clsx(
+                  "vs-focus inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors",
+                  viewMode === "cards"
+                    ? "bg-[var(--vs-surface-3)] text-[var(--vs-fg)]"
+                    : "text-[var(--vs-muted)] hover:text-[var(--vs-body)]",
+                )}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" />
+                Cards
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === "table"}
+                onClick={() => setViewMode("table")}
+                className={clsx(
+                  "vs-focus inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors",
+                  viewMode === "table"
+                    ? "bg-[var(--vs-surface-3)] text-[var(--vs-fg)]"
+                    : "text-[var(--vs-muted)] hover:text-[var(--vs-body)]",
+                )}
+              >
+                <Table2 className="h-3.5 w-3.5" />
+                Table
+              </button>
+            </div>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-4 lg:flex lg:items-center">
-            <div className="relative sm:col-span-2 lg:w-56">
+          {/* Search & Filters Grid */}
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[1fr_11rem_11rem]">
+            <div className="relative">
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--vs-muted)]"
@@ -223,7 +242,7 @@ export function MarketplaceFeed({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search AMM, Oracle, Foundry…"
-                className="vs-input pl-8 text-xs"
+                className="vs-input pl-9 text-xs"
               />
             </div>
 
@@ -231,7 +250,7 @@ export function MarketplaceFeed({
               aria-label="Minimum auditor tier"
               value={minTier}
               onChange={(e) => setMinTier(e.target.value)}
-              className="vs-input vs-mono text-xs lg:w-36"
+              className="vs-input vs-mono text-xs"
             >
               <option value="">Any tier</option>
               <option value="1">T1 Elite only</option>
@@ -243,87 +262,84 @@ export function MarketplaceFeed({
               aria-label="Minimum reputation score"
               value={minScore}
               onChange={(e) => setMinScore(e.target.value)}
-              className="vs-input vs-mono text-xs lg:w-36"
+              className="vs-input vs-mono text-xs"
             >
               <option value="">Any score</option>
               <option value="50">50+ score</option>
               <option value="300">300+ score</option>
               <option value="900">900+ score</option>
             </select>
-
-            <div
-              role="group"
-              aria-label="Roster layout view"
-              className="inline-flex rounded-lg border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-0.5"
-            >
-              <button
-                type="button"
-                aria-pressed={viewMode === "cards"}
-                onClick={() => setViewMode("cards")}
-                className={clsx(
-                  "vs-focus inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer",
-                  viewMode === "cards"
-                    ? "bg-white text-[var(--vs-fg)] shadow-sm"
-                    : "text-[var(--vs-muted)]",
-                )}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                Cards
-              </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === "table"}
-                onClick={() => setViewMode("table")}
-                className={clsx(
-                  "vs-focus inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer",
-                  viewMode === "table"
-                    ? "bg-white text-[var(--vs-fg)] shadow-sm"
-                    : "text-[var(--vs-muted)]",
-                )}
-              >
-                <Table2 className="h-3.5 w-3.5" />
-                Table
-              </button>
-            </div>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--vs-rule)] pt-3 text-xs text-[var(--vs-muted)]">
-          <span className="vs-mono">
-            {previewSample
-              ? `Showing ${filtered.length} sample researcher profiles`
+        {/* Registry Status Strip */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--vs-rule)] pt-3 text-xs text-[var(--vs-muted)]">
+          <span className="vs-mono inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className={clsx(
+                "h-1.5 w-1.5 rounded-full",
+                usingShowcaseFallback
+                  ? "bg-[var(--vs-amber)]"
+                  : status === "ready"
+                    ? "bg-[var(--vs-emerald)]"
+                    : "bg-[var(--vs-muted)]",
+              )}
+            />
+            {usingShowcaseFallback
+              ? `Showing ${filtered.length} curated showcase profiles · Live registry onboarding (${totalLive} live)`
               : status === "ready"
                 ? `Showing ${filtered.length} of ${totalLive} live published listings`
                 : status === "loading"
-                  ? "Connecting to live Proof of Audits roster…"
+                  ? "Syncing live Proof of Audits roster…"
                   : "Live API unreachable"}
           </span>
 
-          {allowPreviewToggle && !previewSample && (
-            <button
-              type="button"
-              onClick={() => setPreviewSample(true)}
-              className="vs-link vs-mono bg-transparent border-0 text-xs cursor-pointer"
-            >
-              Inspect sample profiles →
-            </button>
+          {allowPreviewToggle && (
+            <div className="flex flex-wrap items-center gap-4">
+              {usingShowcaseFallback ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLiveOnly(true);
+                    setCompareIds([]);
+                  }}
+                  className="vs-link vs-mono bg-transparent border-0 text-xs text-[var(--vs-muted)] cursor-pointer"
+                >
+                  Filter live registry only
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLiveOnly(false);
+                    setCompareIds([]);
+                    if (status === "error") void loadListings();
+                  }}
+                  className="vs-link vs-mono bg-transparent border-0 text-xs cursor-pointer"
+                >
+                  Inspect showcase roster →
+                </button>
+              )}
+            </div>
           )}
         </div>
       </div>
 
-      {/* Loading / Error / Empty states */}
-      {!previewSample && status === "loading" && (
+      {/* Loading State */}
+      {!usingShowcaseFallback && status === "loading" && (
         <div
           role="status"
           aria-live="polite"
-          className="flex min-h-44 items-center justify-center gap-3 rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white p-8 text-sm text-[var(--vs-muted)]"
+          className="flex min-h-44 items-center justify-center gap-3 rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-8 text-sm text-[var(--vs-muted)]"
         >
-          <Loader2 className="h-4 w-4 animate-spin text-[var(--vs-accent)]" />
+          <Loader2 className="h-4 w-4 animate-spin text-[var(--vs-fg)]" />
           <span className="vs-mono text-[0.8125rem]">Loading verified auditor roster…</span>
         </div>
       )}
 
-      {!previewSample && status === "error" && (
+      {/* Error State (only when user explicitly switched to live-only) */}
+      {!usingShowcaseFallback && status === "error" && (
         <div
           role="alert"
           className="rounded-[var(--vs-radius-md)] border border-[var(--vs-crimson-border)] bg-[var(--vs-crimson-soft)] p-6 text-[var(--vs-fg)]"
@@ -334,8 +350,8 @@ export function MarketplaceFeed({
               <div>
                 <p className="m-0 font-semibold">Live rental registry unavailable right now</p>
                 <p className="m-0 mt-1 text-sm text-[var(--vs-body)]">
-                  Upstream API check failed ({errorMessage}). Retry or open the sample researcher
-                  profiles to test booking flows locally.
+                  Upstream API check failed ({errorMessage}). Retry or return to the showcase roster
+                  to test booking flows locally.
                 </p>
               </div>
             </div>
@@ -351,8 +367,8 @@ export function MarketplaceFeed({
               {allowPreviewToggle && (
                 <button
                   type="button"
-                  onClick={() => setPreviewSample(true)}
-                  className="vs-btn-accent px-4 text-xs"
+                  onClick={() => setShowLiveOnly(false)}
+                  className="vs-btn px-4 text-xs"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Preview Sample Roster
@@ -363,12 +379,13 @@ export function MarketplaceFeed({
         </div>
       )}
 
-      {!previewSample && status === "ready" && filtered.length === 0 && (
-        <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-8 shadow-[var(--vs-shadow-subtle)]">
+      {/* Empty Live-Only OR Empty Filter Results */}
+      {!usingShowcaseFallback && status === "ready" && filtered.length === 0 && (
+        <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-8">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
               <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--vs-muted)]">
-                Live Marketplace · Researcher Onboarding
+                Live Registry · Researcher Onboarding
               </p>
               <h3 className="m-0 mt-2 text-lg font-semibold text-[var(--vs-fg)]">
                 {liveListings.length === 0
@@ -377,7 +394,7 @@ export function MarketplaceFeed({
               </h3>
               <p className="m-0 mt-2 max-w-[58ch] text-sm leading-relaxed text-[var(--vs-body)]">
                 {liveListings.length === 0
-                  ? "Explore the full interactive booking experience with 5 sample T1–T4 researcher profiles, or publish your own rate card in Auditor Studio."
+                  ? "Inspect the 5 showcase T1–T4 researcher profiles or publish your own rate card in Auditor Studio."
                   : "Widen your tier, score, or specialization filters to see available researchers."}
               </p>
             </div>
@@ -385,8 +402,8 @@ export function MarketplaceFeed({
               {allowPreviewToggle && liveListings.length === 0 && (
                 <button
                   type="button"
-                  onClick={() => setPreviewSample(true)}
-                  className="vs-btn-accent px-4 text-xs"
+                  onClick={() => setShowLiveOnly(false)}
+                  className="vs-btn px-4 text-xs"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Preview Sample Roster
@@ -400,11 +417,23 @@ export function MarketplaceFeed({
         </div>
       )}
 
+      {/* Empty Showcase Filter Results */}
+      {usingShowcaseFallback && filtered.length === 0 && (
+        <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-8">
+          <h3 className="m-0 text-lg font-semibold text-[var(--vs-fg)]">
+            No listings match your current filters.
+          </h3>
+          <p className="m-0 mt-2 text-sm text-[var(--vs-body)]">
+            Reset search keywords or widen your tier and score threshold.
+          </p>
+        </div>
+      )}
+
       {/* Side-by-side Comparison Strip */}
       {compareItems.length >= 2 && (
-        <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-accent-border)] bg-[var(--vs-accent-soft)] p-5">
+        <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-ice-border)] bg-[var(--vs-ice-soft)] p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--vs-accent-ink)]">
+            <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--vs-ice)]">
               Side-by-Side Comparison ({compareItems.length}/3)
             </p>
             <button
@@ -418,7 +447,7 @@ export function MarketplaceFeed({
           <ResponsiveTableRegion label="Compare selected auditors">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface)]">
+                <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface-2)]">
                   <th className="vs-mono px-4 py-2.5 font-medium text-[var(--vs-muted)]">Metric</th>
                   {compareItems.map((item) => (
                     <th key={item.id} className="px-4 py-2.5 font-semibold text-[var(--vs-fg)]">
@@ -431,7 +460,7 @@ export function MarketplaceFeed({
                 <tr>
                   <td className="vs-mono px-4 py-2 text-[var(--vs-muted)]">Tier &amp; Score</td>
                   {compareItems.map((item) => (
-                    <td key={item.id} className="vs-mono px-4 py-2 font-semibold">
+                    <td key={item.id} className="vs-mono px-4 py-2 font-semibold text-[var(--vs-fg)]">
                       {(TIER_META[item.tierSnapshot] ?? TIER_META[4]).code} · {item.scoreSnapshot} pts
                     </td>
                   ))}
@@ -441,7 +470,7 @@ export function MarketplaceFeed({
                     Hourly / Daily / Monthly
                   </td>
                   {compareItems.map((item) => (
-                    <td key={item.id} className="vs-mono px-4 py-2">
+                    <td key={item.id} className="vs-mono px-4 py-2 text-[var(--vs-body)]">
                       {formatUsdcAtomic(item.rateCard?.hourlyRateAtomic)} /{" "}
                       {formatUsdcAtomic(item.rateCard?.dailyRateAtomic)} /{" "}
                       {formatUsdcAtomic(item.rateCard?.monthlyRateAtomic)}
@@ -451,7 +480,7 @@ export function MarketplaceFeed({
                 <tr>
                   <td className="vs-mono px-4 py-2 text-[var(--vs-muted)]">Client Rating</td>
                   {compareItems.map((item) => (
-                    <td key={item.id} className="vs-mono px-4 py-2">
+                    <td key={item.id} className="vs-mono px-4 py-2 text-[var(--vs-fg)]">
                       {item.ratingCount > 0
                         ? `${item.aggregateRating.toFixed(2)} ★ (${item.ratingCount})`
                         : "New listing"}
@@ -476,12 +505,12 @@ export function MarketplaceFeed({
 
       {/* Results: Cards OR Comparison Table */}
       {filtered.length > 0 &&
-        (previewSample || status === "ready") &&
+        (usingShowcaseFallback || status === "ready") &&
         (viewMode === "table" ? (
           <ResponsiveTableRegion label="Verified Auditor Roster">
             <table className="w-full min-w-[52rem] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface)]">
+                <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface-2)]">
                   <th className="vs-mono px-4 py-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-[var(--vs-muted)]">
                     Researcher &amp; Focus
                   </th>
@@ -509,19 +538,19 @@ export function MarketplaceFeed({
                 {filtered.map((item) => {
                   const tierInfo = TIER_META[item.tierSnapshot] ?? TIER_META[4];
                   return (
-                    <tr key={item.id} className="hover:bg-[var(--vs-surface)]/70">
+                    <tr key={item.id} className="transition-colors hover:bg-[var(--vs-surface-2)]/60">
                       <td className="px-4 py-3.5">
                         <Link
                           href={`/listings/${item.id}`}
-                          className="font-semibold text-[var(--vs-fg)] no-underline hover:text-[var(--vs-accent)]"
+                          className="font-semibold text-[var(--vs-fg)] no-underline hover:text-[var(--vs-accent-ink)]"
                         >
                           {item.headline}
                         </Link>
-                        <div className="mt-1 flex flex-wrap gap-1.5">
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
                           {item.specializations.slice(0, 3).map((spec) => (
                             <span
                               key={spec}
-                              className="vs-mono rounded bg-[var(--vs-surface)] px-1.5 py-0.5 text-[0.6875rem] text-[var(--vs-body)]"
+                              className="vs-mono rounded border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] px-1.5 py-0.5 text-[0.6875rem] text-[var(--vs-body)]"
                             >
                               {spec}
                             </span>
@@ -579,7 +608,7 @@ export function MarketplaceFeed({
               return (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-6 shadow-[var(--vs-shadow-subtle)] transition-colors hover:border-[var(--vs-control-border)]"
+                  className="flex flex-col justify-between rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-6 shadow-[var(--vs-shadow-subtle)] transition-colors hover:border-[var(--vs-control-border)] hover:bg-[var(--vs-surface-2)]/70"
                 >
                   <div>
                     {/* Researcher Header */}
@@ -587,7 +616,7 @@ export function MarketplaceFeed({
                       <div className="flex items-center gap-3">
                         <div
                           aria-hidden="true"
-                          className="vs-mono flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] text-xs font-semibold text-[var(--vs-fg)]"
+                          className="vs-mono flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--vs-rule-strong)] bg-[var(--vs-bg)] text-xs font-semibold text-[var(--vs-fg)]"
                         >
                           {initials}
                         </div>
@@ -596,13 +625,13 @@ export function MarketplaceFeed({
                             <StatusPill tone={item.tierSnapshot === 1 ? "accent" : "neutral"}>
                               {tierInfo.code} · {item.scoreSnapshot} pts
                             </StatusPill>
-                            {previewSample && (
+                            {usingShowcaseFallback && (
                               <span className="vs-mono text-[0.625rem] uppercase tracking-[0.08em] text-[var(--vs-amber)]">
-                                Sample
+                                Showcase
                               </span>
                             )}
                           </div>
-                          <span className="vs-mono mt-1 inline-flex items-center gap-1.5 text-[0.6875rem] text-[var(--vs-emerald)]">
+                          <span className="vs-mono mt-1.5 inline-flex items-center gap-1.5 text-[0.6875rem] text-[var(--vs-emerald)]">
                             <span className="h-1.5 w-1.5 rounded-full bg-[var(--vs-emerald)]" />
                             Open for slots
                           </span>
@@ -611,7 +640,7 @@ export function MarketplaceFeed({
 
                       {item.ratingCount > 0 ? (
                         <span className="vs-mono inline-flex items-center gap-1 text-xs font-semibold text-[var(--vs-fg)]">
-                          <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                          <Star className="h-3.5 w-3.5 fill-[var(--vs-amber)] text-[var(--vs-amber)]" />
                           {item.aggregateRating.toFixed(1)}
                           <span className="font-normal text-[var(--vs-muted)]">
                             ({item.ratingCount})
@@ -626,7 +655,7 @@ export function MarketplaceFeed({
                     <h3 className="m-0 mt-4 text-[1.0625rem] font-semibold leading-snug tracking-tight text-[var(--vs-fg)]">
                       <Link
                         href={`/listings/${item.id}`}
-                        className="text-[var(--vs-fg)] no-underline hover:text-[var(--vs-accent)]"
+                        className="text-[var(--vs-fg)] no-underline hover:text-[var(--vs-accent-ink)]"
                       >
                         {item.headline}
                       </Link>
@@ -640,7 +669,7 @@ export function MarketplaceFeed({
                       {item.specializations.map((spec) => (
                         <span
                           key={spec}
-                          className="vs-mono rounded border border-[var(--vs-rule)] bg-[var(--vs-surface)] px-2 py-0.5 text-[0.6875rem] text-[var(--vs-body)]"
+                          className="vs-mono rounded border border-[var(--vs-rule)] bg-[var(--vs-bg)] px-2 py-0.5 text-[0.6875rem] text-[var(--vs-body)]"
                         >
                           {spec}
                         </span>
@@ -652,7 +681,7 @@ export function MarketplaceFeed({
                       {item.serviceTypes.map((st) => (
                         <span
                           key={st}
-                          className="vs-mono rounded bg-[var(--vs-accent-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--vs-accent-ink)]"
+                          className="vs-mono rounded border border-[var(--vs-ice-border)] bg-[var(--vs-ice-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--vs-ice)]"
                         >
                           {SERVICE_TYPE_META[st]?.shortLabel ?? st}
                         </span>
@@ -671,7 +700,7 @@ export function MarketplaceFeed({
                       </span>
                     </div>
                     <dl className="vs-hairline-grid m-0 grid-cols-3 overflow-hidden rounded-md text-center">
-                      <div className="vs-hairline-cell px-2 py-2">
+                      <div className="vs-hairline-cell bg-[#0b0d12] px-2 py-2">
                         <dt className="vs-mono text-[0.625rem] uppercase tracking-[0.08em] text-[var(--vs-muted)]">
                           Hourly
                         </dt>
@@ -679,7 +708,7 @@ export function MarketplaceFeed({
                           {formatUsdcAtomic(item.rateCard?.hourlyRateAtomic).replace(" USDC", "")}
                         </dd>
                       </div>
-                      <div className="vs-hairline-cell px-2 py-2">
+                      <div className="vs-hairline-cell bg-[#0b0d12] px-2 py-2">
                         <dt className="vs-mono text-[0.625rem] uppercase tracking-[0.08em] text-[var(--vs-muted)]">
                           Daily
                         </dt>
@@ -687,7 +716,7 @@ export function MarketplaceFeed({
                           {formatUsdcAtomic(item.rateCard?.dailyRateAtomic).replace(" USDC", "")}
                         </dd>
                       </div>
-                      <div className="vs-hairline-cell px-2 py-2">
+                      <div className="vs-hairline-cell bg-[#0b0d12] px-2 py-2">
                         <dt className="vs-mono text-[0.625rem] uppercase tracking-[0.08em] text-[var(--vs-muted)]">
                           Monthly
                         </dt>

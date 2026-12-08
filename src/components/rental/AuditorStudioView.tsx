@@ -224,13 +224,13 @@ export function AuditorStudioView() {
       <SectionHead
         index="01"
         eyebrow="Auditor Studio"
-        title="Publish availability & rate"
-        titleEm="card."
+        title="Publish availability & rate card."
+        titleMuted="Configure USDC pricing."
         lead="Auditors with canonical Proof of Audits score >= 50 can publish rental listings, maintain hourly/daily/monthly USDC rates, and manage live visibility."
       />
 
       {/* Tier Gate Telemetry Card */}
-      <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white p-5 shadow-[var(--vs-shadow-subtle)]">
+      <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5 shadow-[var(--vs-shadow-subtle)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <Shield className="mt-0.5 h-5 w-5 text-[var(--vs-accent)]" />
@@ -249,7 +249,7 @@ export function AuditorStudioView() {
           </div>
 
           {!user ? (
-            <button type="button" onClick={openAuthModal} className="vs-btn-accent px-4 text-xs">
+            <button type="button" onClick={openAuthModal} className="vs-btn px-4 text-xs">
               Connect Auditor Wallet
             </button>
           ) : (
@@ -283,7 +283,7 @@ export function AuditorStudioView() {
         {/* Form */}
         <form
           onSubmit={(e) => void handlePublish(e)}
-          className="space-y-5 rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-6 shadow-[var(--vs-shadow-subtle)] lg:col-span-7"
+          className="space-y-5 rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-6 shadow-[var(--vs-shadow-subtle)] lg:col-span-7"
         >
           <div>
             <label htmlFor="studio-headline" className="vs-mono block text-xs text-[var(--vs-muted)]">
@@ -408,7 +408,7 @@ export function AuditorStudioView() {
 
         {/* Live Listing Preview Card */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5">
+          <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[#0b0d12] p-5">
             <div className="mb-3 flex items-center justify-between">
               <span className="vs-mono inline-flex items-center gap-1.5 text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--vs-muted)]">
                 <Sparkles className="h-3.5 w-3.5 text-[var(--vs-accent)]" />
@@ -417,7 +417,7 @@ export function AuditorStudioView() {
               <StatusPill tone="neutral">{tierInfo.code}</StatusPill>
             </div>
 
-            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-white p-5">
+            <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5">
               <h3 className="m-0 text-base font-semibold text-[var(--vs-fg)]">
                 {headline || "Your listing headline"}
               </h3>
@@ -427,7 +427,7 @@ export function AuditorStudioView() {
                 {parsedPreview.specializations.map((spec) => (
                   <span
                     key={spec}
-                    className="vs-mono rounded border border-[var(--vs-rule)] bg-[var(--vs-surface)] px-2 py-0.5 text-[0.6875rem]"
+                    className="vs-mono rounded border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] px-2 py-0.5 text-[0.6875rem]"
                   >
                     {spec}
                   </span>
@@ -464,14 +464,14 @@ export function AuditorStudioView() {
           </div>
 
           {myListings.length > 0 && (
-            <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-white p-5 space-y-3">
+            <div className="rounded-[var(--vs-radius-lg)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5 space-y-3">
               <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--vs-fg)]">
                 Your Active Listings ({myListings.length})
               </p>
               {myListings.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-md border border-[var(--vs-rule)] bg-[var(--vs-surface)] p-3.5 space-y-2.5"
+                  className="rounded-md border border-[var(--vs-rule)] bg-[#0b0d12] p-3.5 space-y-2.5"
                 >
                   <p className="m-0 text-sm font-semibold text-[var(--vs-fg)]">{item.headline}</p>
                   <div className="flex flex-wrap gap-2">
