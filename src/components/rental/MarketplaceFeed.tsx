@@ -291,7 +291,7 @@ export function MarketplaceFeed({
               : status === "ready"
                 ? `Showing ${filtered.length} of ${totalLive} live published listings`
                 : status === "loading"
-                  ? "Syncing live Proof of Audits roster…"
+                  ? "Syncing live VeerSec roster…"
                   : "Live API unreachable"}
           </span>
 
@@ -744,7 +744,7 @@ export function MarketplaceFeed({
                     Publish your own USDC rate card.
                   </h3>
                   <p className="m-0 mt-2.5 text-[0.875rem] leading-[1.6] text-[var(--vs-body)]">
-                    Verified Proof of Audits researchers (T1–T4) can open hourly, daily, or
+                    Verified VeerSec researchers (T1–T4) can open hourly, daily, or
                     retainer windows backed by Base Sepolia custody and isolated client ratings.
                   </p>
                 </div>

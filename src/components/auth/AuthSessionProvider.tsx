@@ -216,7 +216,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
             <div className="flex items-center justify-between border-b border-[var(--vs-rule)] bg-[var(--vs-surface-2)] px-5 py-4">
               <div>
                 <p className="vs-mono m-0 text-[0.6875rem] uppercase tracking-[0.12em] text-[var(--vs-muted)]">
-                  Proof of Audits Session
+                  VeerSec Session
                 </p>
                 <h2 id="auth-dialog-title" className="m-0 mt-0.5 text-base font-semibold text-[var(--vs-fg)]">
                   {user ? "Connected Account" : "Sign in to VeerSec"}
@@ -340,7 +340,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
                         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--vs-accent)]" />
                         <span>
                           Escrow settlements execute on Base Sepolia (Chain 84532). Make sure your
-                          wallet is connected to an approved Proof of Audits account.
+                          wallet is connected to an approved VeerSec account.
                         </span>
                       </div>
                     </div>

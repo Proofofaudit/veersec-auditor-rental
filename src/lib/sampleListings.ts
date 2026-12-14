@@ -2,7 +2,7 @@ import type { RentalListing } from "./auditorRental";
 
 /**
  * Sample listings clearly labeled for frontend review / preview mode when
- * the Proof of Audits backend API has no live rows or is offline.
+ * the VeerSec backend API has no live rows or is offline.
  * Never persisted or presented as live backend records.
  */
 export const SAMPLE_LISTINGS: RentalListing[] = [

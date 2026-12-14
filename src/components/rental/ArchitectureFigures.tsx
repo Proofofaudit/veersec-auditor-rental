@@ -39,7 +39,7 @@ export function ArchitectureFigures() {
             Tier-gated reputation intake
           </h3>
           <p className="m-0 mt-2 text-[0.875rem] leading-[1.6] text-[var(--vs-body)]">
-            Only researchers meeting Proof of Audits score &ge; 50 publish hourly, daily, or monthly USDC rate cards—while client rental reviews stay isolated from core tier scores.
+            Only researchers meeting VeerSec reputation score &ge; 50 publish hourly, daily, or monthly USDC rate cards—while client rental reviews stay isolated from core tier scores.
           </p>
         </div>
       </article>

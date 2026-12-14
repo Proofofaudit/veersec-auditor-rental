@@ -16,7 +16,7 @@ export default function AuditorPage() {
         eyebrow="Researcher Availability"
         title="Auditor listing studio."
         titleMuted="Rate cards & live visibility."
-        lead="Researchers meeting the Proof of Audits tier gate (score >= 50) can publish service availability, preview their live marketplace card, and update rate cards for future bookings."
+        lead="Researchers meeting the VeerSec tier gate (score >= 50) can publish service availability, preview their live marketplace card, and update rate cards for future bookings."
         layout="stacked"
         tone="surface"
         actions={

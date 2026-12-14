@@ -133,7 +133,7 @@ export default function HomePage() {
           eyebrow="Verified Talent"
           title="Published auditor roster."
           titleMuted="Hourly, daily & monthly slots."
-          lead="Filter by engagement intent, Proof of Audits tier floor, and domain specialization. Compare up to three researchers side-by-side before reserving a slot."
+          lead="Filter by engagement intent, VeerSec tier floor, and domain specialization. Compare up to three researchers side-by-side before reserving a slot."
           aside={
             <Link href="/listings" className="vs-btn-secondary px-4 text-sm">
               Full Roster Directory
@@ -180,7 +180,7 @@ export default function HomePage() {
             </h2>
             <p className="m-0 mt-3.5 text-[0.9375rem] leading-[1.6] text-[var(--vs-body)]">
               Completed rental engagements record 1–5 star ratings and trigger EAS delivery
-              attestations while keeping canonical Proof of Audits tier placement cleanly isolated.
+              attestations while keeping canonical VeerSec tier placement cleanly isolated.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/bookings" className="vs-btn px-4 text-xs">

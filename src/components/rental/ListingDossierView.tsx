@@ -243,7 +243,7 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
         listingHeadline: listing.headline,
         protocolName: protocols.find((p) => p.id === protocolId.trim())?.name,
         escrowStatus: "awaiting",
-        lastActionNote: "Booking created on Proof of Audits backend (pending_escrow).",
+        lastActionNote: "Booking created on VeerSec backend (pending_escrow).",
       });
       setCreatedBooking(booking);
     } catch (err) {
@@ -518,7 +518,7 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
                         placeholder={
                           isSample
                             ? "Optional in preview mode (auto-filled)"
-                            : "Paste your Proof of Audits protocol UUID"
+                            : "Paste your VeerSec protocol UUID"
                         }
                         className="vs-input vs-mono mt-1 text-xs"
                       />

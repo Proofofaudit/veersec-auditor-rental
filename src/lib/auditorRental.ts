@@ -376,7 +376,7 @@ export function shortAddress(address: string | null | undefined): string {
 }
 
 /**
- * Formats a canonical EIP-4361 SIWE message accepted by Proof of Audits /api/auth/siwe/verify.
+ * Formats a canonical EIP-4361 SIWE message accepted by VeerSec /api/auth/siwe/verify.
  */
 export function buildSiweMessage(params: {
   domain: string;

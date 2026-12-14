@@ -1,6 +1,6 @@
 # VeerSec — Auditor Rental (`veersec.com`)
 
-Standalone Next.js application for **VeerSec Auditor Rental**, a tier-gated Web3 security researcher marketplace built on the Proof of Audits backend (`auditorRentalRoutes.ts` + `121_auditor_rental.sql`) with Base Sepolia (Chain `84532`) USDC escrow verification.
+Standalone Next.js application for **VeerSec Auditor Rental**, a tier-gated Web3 security researcher marketplace built on the VeerSec backend (`auditorRentalRoutes.ts` + `121_auditor_rental.sql`) with Base Sepolia (Chain `84532`) USDC escrow verification.
 
 ## What is included
 

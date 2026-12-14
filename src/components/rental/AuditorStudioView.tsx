@@ -232,7 +232,7 @@ export function AuditorStudioView() {
               </p>
               <p className="m-0 mt-1 text-sm text-[var(--vs-body)]">
                 {!user
-                  ? "Sign in with your Proof of Audits AUDITOR wallet to verify your canonical score."
+                  ? "Sign in with your VeerSec AUDITOR wallet to verify your canonical score."
                   : meetsGate
                     ? `Verified score ${score} pts (${tierInfo.name}) — eligible to publish and manage rental listings.`
                     : `Current score ${score} pts (${tierInfo.name}). Reach ${MIN_LISTING_SCORE} pts or confirm an active auditor profile before publishing.`}

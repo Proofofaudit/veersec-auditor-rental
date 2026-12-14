@@ -90,7 +90,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--vs-rule)] pt-6 text-[0.75rem] text-[var(--vs-muted)]">
           <span>veersec.com · Auditor Rental Marketplace</span>
-          <span className="vs-mono">Base Sepolia (84532) · Proof of Audits</span>
+          <span className="vs-mono">Base Sepolia (84532) · USDC Escrow</span>
         </div>
       </div>
     </footer>
