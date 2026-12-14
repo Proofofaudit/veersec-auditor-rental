@@ -63,7 +63,7 @@ export default function ContractsPage() {
         }
         strip={[
           { label: "Chain constraint", value: `Chain ${RENTAL_CHAIN_ID}` },
-          { label: "Tier threshold", value: `>= ${MIN_LISTING_SCORE} score` },
+          { label: "Score threshold", value: `>= ${MIN_LISTING_SCORE} score` },
           { label: "Acceptance window", value: `${ACCEPTANCE_WINDOW_SECONDS.toLocaleString("en-US")}s` },
           { label: "Database tables", value: "10 tables (M121)" },
         ]}

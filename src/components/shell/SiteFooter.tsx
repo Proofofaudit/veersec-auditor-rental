@@ -27,7 +27,7 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="m-0 mt-3 max-w-[46ch] text-[0.875rem] leading-[1.6] text-[var(--vs-body)]">
-              Tier-gated Web3 security researcher marketplace with non-overlapping slot locking,
+              VeerSec Web3 security auditor marketplace with non-overlapping slot locking,
               USDC escrow verification on Base Sepolia (Chain {RENTAL_CHAIN_ID}), and proof-bound
               delivery settlement.
             </p>

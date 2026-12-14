@@ -9,14 +9,12 @@ import {
   type RateBasis,
   SERVICE_TYPE_META,
   type ServiceType,
-  TIER_META,
   VALID_SERVICE_TYPES,
   computeAcceptanceDeadline,
   computeAgreedPrice,
   computeEndTime,
   formatUsdcAtomic,
   parseUsdcToAtomic,
-  scoreToTier,
 } from "@/lib/auditorRental";
 
 const DEFAULT_RATES: Record<RateBasis, number> = {
@@ -57,8 +55,6 @@ export function RentalCalculator() {
     const end = computeEndTime(start, rateBasis, safeUnits);
     const deadline = computeAcceptanceDeadline(end);
 
-    const tier = scoreToTier(auditorScore);
-    const tierInfo = TIER_META[tier] ?? TIER_META[4];
     const eligibleToList = auditorScore >= 50;
 
     return {
@@ -68,8 +64,6 @@ export function RentalCalculator() {
       start,
       end,
       deadline,
-      tier,
-      tierInfo,
       eligibleToList,
     };
   }, [unitRateUsdc, durationUnits, rateBasis, startDateInput, auditorScore]);
@@ -83,7 +77,7 @@ export function RentalCalculator() {
       fig="MODEL 2.0"
       title="Slot pricing, duration & acceptance-window estimator"
       meta="Base Sepolia · Chain 84532 · BigInt USDC"
-      caption="Mirrors backend policy.ts (computeAgreedPrice, computeEndTime, scoreToTier). All monetary amounts compute in integer 6-decimal atomic USDC units."
+      caption="Mirrors backend policy.ts (computeAgreedPrice, computeEndTime). All monetary amounts compute in integer 6-decimal atomic USDC units."
     >
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
@@ -236,17 +230,17 @@ export function RentalCalculator() {
             </div>
           </div>
 
-          {/* Tier Gate Slider */}
+          {/* Verification Gate Slider */}
           <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule)] bg-[var(--vs-surface-2)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="calc-score-gate"
                 className="vs-mono text-[0.6875rem] uppercase tracking-[0.1em] text-[var(--vs-muted)]"
               >
-                Auditor reputation score (Tier Gate check)
+                Auditor reputation score (Verification check)
               </label>
               <span className="vs-mono text-xs font-semibold text-[var(--vs-fg)]">
-                {auditorScore} pts · {computed.tierInfo.name}
+                {auditorScore} pts · VeerSec
               </span>
             </div>
             <input
@@ -264,11 +258,11 @@ export function RentalCalculator() {
               {computed.eligibleToList ? (
                 <span className="vs-mono inline-flex items-center gap-1 font-medium text-[var(--vs-emerald)]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Eligible to publish ({computed.tierInfo.code})
+                  Eligible to publish (VeerSec Verified)
                 </span>
               ) : (
                 <span className="vs-mono font-medium text-[var(--vs-crimson)]">
-                  Blocked by tier gate (score &lt; 50)
+                  Blocked by score gate (score &lt; 50)
                 </span>
               )}
             </div>

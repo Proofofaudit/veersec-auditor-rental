@@ -6,7 +6,7 @@ import { Arrow, PageHeader, Section } from "@/components/ui/Primitives";
 export const metadata: Metadata = {
   title: "Auditor Roster",
   description:
-    "Browse published T1–T4 security researchers with hourly, daily, and monthly USDC rate cards.",
+    "Browse published VeerSec security auditors with hourly, daily, and monthly USDC rate cards.",
 };
 
 export default function ListingsPage() {
@@ -15,8 +15,8 @@ export default function ListingsPage() {
       <PageHeader
         eyebrow="Marketplace Directory"
         title="Verified auditor roster."
-        titleMuted="Filter by tier, domain & rate."
-        lead="Search by domain specialization, tier threshold, score floor, and service scope. Select any researcher to inspect their rate card and reserve a non-overlapping Base Sepolia escrow slot."
+        titleMuted="Filter by domain, score & rate."
+        lead="Search by domain specialization, score floor, and service scope. Select any auditor to inspect their rate card and reserve a non-overlapping Base Sepolia escrow slot."
         layout="stacked"
         tone="surface"
         actions={

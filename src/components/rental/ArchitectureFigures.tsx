@@ -36,10 +36,10 @@ export function ArchitectureFigures() {
         </div>
         <div>
           <h3 className="m-0 text-[1.0625rem] font-semibold tracking-tight text-[var(--vs-fg)]">
-            Tier-gated reputation intake
+            Verified auditor intake
           </h3>
           <p className="m-0 mt-2 text-[0.875rem] leading-[1.6] text-[var(--vs-body)]">
-            Only researchers meeting VeerSec reputation score &ge; 50 publish hourly, daily, or monthly USDC rate cards—while client rental reviews stay isolated from core tier scores.
+            Only auditors meeting VeerSec reputation score &ge; 50 publish hourly, daily, or monthly USDC rate cards—while client rental reviews stay isolated from core audit scores.
           </p>
         </div>
       </article>

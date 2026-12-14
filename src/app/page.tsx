@@ -16,7 +16,7 @@ import {
 const GUARANTEE_ITEMS = [
   { label: "Escrow Network", value: `Base Sepolia (${RENTAL_CHAIN_ID})` },
   { label: "Settlement Asset", value: "USDC · 6 decimals" },
-  { label: "Researcher Gate", value: `Tier T4+ (>= ${MIN_LISTING_SCORE} score)` },
+  { label: "Auditor Gate", value: `VeerSec Verified (>= ${MIN_LISTING_SCORE} score)` },
   { label: "Acceptance Window", value: `${ACCEPTANCE_WINDOW_SECONDS / 86400} days post-delivery` },
   { label: "Schedule Lock", value: "PostgreSQL GiST exclusion" },
 ];
@@ -63,7 +63,7 @@ export default function HomePage() {
             </h1>
 
             <p className="m-0 mt-5 max-w-[56ch] text-[1.0625rem] leading-[1.6] text-[var(--vs-body)]">
-              Hire verified T1–T4 Web3 security researchers for urgent PR diff reviews, fix
+              Hire verified VeerSec Web3 security auditors for urgent PR diff reviews, fix
               verifications, or dedicated audit sprints. Transparent USDC rates, upfront Base Sepolia
               custody, and deterministic 7-day acceptance.
             </p>
@@ -133,7 +133,7 @@ export default function HomePage() {
           eyebrow="Verified Talent"
           title="Published auditor roster."
           titleMuted="Hourly, daily & monthly slots."
-          lead="Filter by engagement intent, VeerSec tier floor, and domain specialization. Compare up to three researchers side-by-side before reserving a slot."
+          lead="Filter by engagement intent, reputation score, and domain specialization. Compare up to three auditors side-by-side before reserving a slot."
           aside={
             <Link href="/listings" className="vs-btn-secondary px-4 text-sm">
               Full Roster Directory
@@ -176,11 +176,11 @@ export default function HomePage() {
               id="lifecycle-title"
               className="vs-display m-0 mt-3 text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.1] text-[var(--vs-fg)]"
             >
-              Client reviews never distort bug-finding tiers.
+              Client reviews never distort core auditor scores.
             </h2>
             <p className="m-0 mt-3.5 text-[0.9375rem] leading-[1.6] text-[var(--vs-body)]">
               Completed rental engagements record 1–5 star ratings and trigger EAS delivery
-              attestations while keeping canonical VeerSec tier placement cleanly isolated.
+              attestations while keeping canonical VeerSec auditor scores cleanly isolated.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/bookings" className="vs-btn px-4 text-xs">

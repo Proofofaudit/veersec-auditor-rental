@@ -11,11 +11,9 @@ import {
   type RentalListing,
   SERVICE_TYPE_META,
   type ServiceType,
-  TIER_META,
   VALID_SERVICE_TYPES,
   formatUsdcAtomic,
   parseUsdcToAtomic,
-  scoreToTier,
   validateRateCard,
   validateServiceTypes,
 } from "@/lib/auditorRental";
@@ -104,8 +102,6 @@ export function AuditorStudioView() {
   }, [hourlyUsdc, dailyUsdc, monthlyUsdc, serviceTypes, specializationsText]);
 
   const score = user?.globalScore ?? 0;
-  const computedTier = scoreToTier(score);
-  const tierInfo = TIER_META[computedTier] ?? TIER_META[5];
   const meetsGate = user ? score >= MIN_LISTING_SCORE : false;
 
   function toggleServiceType(st: ServiceType) {
@@ -228,14 +224,14 @@ export function AuditorStudioView() {
             <Shield className="mt-0.5 h-5 w-5 text-[var(--vs-accent)]" />
             <div>
               <p className="vs-mono m-0 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--vs-fg)]">
-                Researcher Tier Gate (Minimum {MIN_LISTING_SCORE} Reputation Score)
+                Auditor Verification Gate (Minimum {MIN_LISTING_SCORE} Reputation Score)
               </p>
               <p className="m-0 mt-1 text-sm text-[var(--vs-body)]">
                 {!user
                   ? "Sign in with your VeerSec AUDITOR wallet to verify your canonical score."
                   : meetsGate
-                    ? `Verified score ${score} pts (${tierInfo.name}) — eligible to publish and manage rental listings.`
-                    : `Current score ${score} pts (${tierInfo.name}). Reach ${MIN_LISTING_SCORE} pts or confirm an active auditor profile before publishing.`}
+                    ? `Verified score ${score} pts — eligible to publish and manage rental listings.`
+                    : `Current score ${score} pts. Reach ${MIN_LISTING_SCORE} pts or confirm an active auditor profile before publishing.`}
               </p>
             </div>
           </div>
@@ -246,7 +242,7 @@ export function AuditorStudioView() {
             </button>
           ) : (
             <StatusPill tone={meetsGate ? "emerald" : "amber"}>
-              {user.role} · {score} pts · {tierInfo.code}
+              {user.role} · {score} pts
             </StatusPill>
           )}
         </div>
@@ -406,7 +402,7 @@ export function AuditorStudioView() {
                 <Sparkles className="h-3.5 w-3.5 text-[var(--vs-accent)]" />
                 Live Roster Card Preview
               </span>
-              <StatusPill tone="neutral">{tierInfo.code}</StatusPill>
+              <StatusPill tone="neutral">VeerSec</StatusPill>
             </div>
 
             <div className="rounded-[var(--vs-radius-md)] border border-[var(--vs-rule-strong)] bg-[var(--vs-surface)] p-5">

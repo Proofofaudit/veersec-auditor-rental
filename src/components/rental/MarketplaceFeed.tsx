@@ -19,7 +19,6 @@ import {
   type RentalListing,
   SERVICE_TYPE_META,
   type ServiceType,
-  TIER_META,
   formatUsdcAtomic,
 } from "@/lib/auditorRental";
 import { SAMPLE_LISTINGS } from "@/lib/sampleListings";
@@ -71,7 +70,6 @@ export function MarketplaceFeed({
   const [showLiveOnly, setShowLiveOnly] = useState<boolean>(false);
 
   const [serviceFilter, setServiceFilter] = useState<"" | ServiceType>("");
-  const [minTier, setMinTier] = useState<string>("");
   const [minScore, setMinScore] = useState<string>("");
   const [query, setQuery] = useState<string>("");
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
@@ -83,7 +81,6 @@ export function MarketplaceFeed({
     try {
       const res = await rentalApi.listListings({
         serviceType: serviceFilter || undefined,
-        minTier: minTier ? Number(minTier) : undefined,
         minScore: minScore ? Number(minScore) : undefined,
         page: 1,
         pageSize: 50,
@@ -96,14 +93,13 @@ export function MarketplaceFeed({
       setErrorMessage(err instanceof Error ? err.message : "Failed to reach Auditor Rental API.");
       setStatus("error");
     }
-  }, [serviceFilter, minTier, minScore]);
+  }, [serviceFilter, minScore]);
 
   useEffect(() => {
     let active = true;
     rentalApi
       .listListings({
         serviceType: serviceFilter || undefined,
-        minTier: minTier ? Number(minTier) : undefined,
         minScore: minScore ? Number(minScore) : undefined,
         page: 1,
         pageSize: 50,
@@ -124,7 +120,7 @@ export function MarketplaceFeed({
     return () => {
       active = false;
     };
-  }, [serviceFilter, minTier, minScore]);
+  }, [serviceFilter, minScore]);
 
   // Display live registry listings immediately when present; while live listings are onboarding,
   // default cleanly into the interactive Showcase Roster instead of showing an empty dead box.
@@ -136,7 +132,6 @@ export function MarketplaceFeed({
     const q = query.trim().toLowerCase();
     const rows = activeSource.filter((item) => {
       if (serviceFilter && !item.serviceTypes.includes(serviceFilter)) return false;
-      if (minTier && item.tierSnapshot > Number(minTier)) return false;
       if (minScore && item.scoreSnapshot < Number(minScore)) return false;
       if (q) {
         const hay = `${item.headline} ${item.bio} ${item.specializations.join(" ")}`.toLowerCase();
@@ -145,7 +140,7 @@ export function MarketplaceFeed({
       return true;
     });
     return typeof limit === "number" ? rows.slice(0, limit) : rows;
-  }, [activeSource, serviceFilter, minTier, minScore, query, limit]);
+  }, [activeSource, serviceFilter, minScore, query, limit]);
 
   const compareItems = useMemo(
     () => activeSource.filter((item) => compareIds.includes(item.id)),
@@ -230,7 +225,7 @@ export function MarketplaceFeed({
           </div>
 
           {/* Search & Filters Grid */}
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[1fr_11rem_11rem]">
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[1fr_12rem]">
             <div className="relative">
               <Search
                 aria-hidden="true"
@@ -245,18 +240,6 @@ export function MarketplaceFeed({
                 className="vs-input pl-9 text-xs"
               />
             </div>
-
-            <select
-              aria-label="Minimum auditor tier"
-              value={minTier}
-              onChange={(e) => setMinTier(e.target.value)}
-              className="vs-input vs-mono text-xs"
-            >
-              <option value="">Any tier</option>
-              <option value="1">T1 Elite only</option>
-              <option value="3">T3+ (300+ pts)</option>
-              <option value="4">T4+ (50+ pts)</option>
-            </select>
 
             <select
               aria-label="Minimum reputation score"
@@ -394,8 +377,8 @@ export function MarketplaceFeed({
               </h3>
               <p className="m-0 mt-2 max-w-[58ch] text-sm leading-relaxed text-[var(--vs-body)]">
                 {liveListings.length === 0
-                  ? "Inspect the 5 showcase T1–T4 researcher profiles or publish your own rate card in Auditor Studio."
-                  : "Widen your tier, score, or specialization filters to see available researchers."}
+                  ? "Inspect the 5 showcase VeerSec auditor profiles or publish your own rate card in Auditor Studio."
+                  : "Widen your score or specialization filters to see available auditors."}
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
@@ -424,7 +407,7 @@ export function MarketplaceFeed({
             No listings match your current filters.
           </h3>
           <p className="m-0 mt-2 text-sm text-[var(--vs-body)]">
-            Reset search keywords or widen your tier and score threshold.
+            Reset search keywords or widen your score threshold.
           </p>
         </div>
       )}
@@ -458,10 +441,10 @@ export function MarketplaceFeed({
               </thead>
               <tbody className="divide-y divide-[var(--vs-rule)]">
                 <tr>
-                  <td className="vs-mono px-4 py-2 text-[var(--vs-muted)]">Tier &amp; Score</td>
+                  <td className="vs-mono px-4 py-2 text-[var(--vs-muted)]">VeerSec Score</td>
                   {compareItems.map((item) => (
                     <td key={item.id} className="vs-mono px-4 py-2 font-semibold text-[var(--vs-fg)]">
-                      {(TIER_META[item.tierSnapshot] ?? TIER_META[4]).code} · {item.scoreSnapshot} pts
+                      VeerSec · {item.scoreSnapshot} pts
                     </td>
                   ))}
                 </tr>
@@ -512,10 +495,10 @@ export function MarketplaceFeed({
               <thead>
                 <tr className="border-b border-[var(--vs-rule)] bg-[var(--vs-surface-2)]">
                   <th className="vs-mono px-4 py-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-[var(--vs-muted)]">
-                    Researcher &amp; Focus
+                    Auditor &amp; Focus
                   </th>
                   <th className="vs-mono px-4 py-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-[var(--vs-muted)]">
-                    Tier / Score
+                    VeerSec Score
                   </th>
                   <th className="vs-mono px-4 py-3 text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-[var(--vs-muted)]">
                     Hourly
@@ -536,7 +519,6 @@ export function MarketplaceFeed({
               </thead>
               <tbody className="divide-y divide-[var(--vs-rule)]">
                 {filtered.map((item) => {
-                  const tierInfo = TIER_META[item.tierSnapshot] ?? TIER_META[4];
                   return (
                     <tr key={item.id} className="transition-colors hover:bg-[var(--vs-surface-2)]/60">
                       <td className="px-4 py-3.5">
@@ -558,8 +540,8 @@ export function MarketplaceFeed({
                         </div>
                       </td>
                       <td className="vs-mono whitespace-nowrap px-4 py-3.5 text-xs">
-                        <StatusPill tone={item.tierSnapshot === 1 ? "accent" : "neutral"}>
-                          {tierInfo.code} · {item.scoreSnapshot}
+                        <StatusPill tone={item.scoreSnapshot >= 900 ? "accent" : "neutral"}>
+                          VeerSec · {item.scoreSnapshot}
                         </StatusPill>
                       </td>
                       <td className="vs-mono whitespace-nowrap px-4 py-3.5 text-xs font-medium text-[var(--vs-fg)]">
@@ -602,7 +584,6 @@ export function MarketplaceFeed({
         ) : (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((item) => {
-              const tierInfo = TIER_META[item.tierSnapshot] ?? TIER_META[4];
               const isComparing = compareIds.includes(item.id);
               const initials = monogramForHeadline(item.headline);
               return (
@@ -622,8 +603,8 @@ export function MarketplaceFeed({
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <StatusPill tone={item.tierSnapshot === 1 ? "accent" : "neutral"}>
-                              {tierInfo.code} · {item.scoreSnapshot} pts
+                            <StatusPill tone={item.scoreSnapshot >= 900 ? "accent" : "neutral"}>
+                              VeerSec · {item.scoreSnapshot} pts
                             </StatusPill>
                             {usingShowcaseFallback && (
                               <span className="vs-mono text-[0.625rem] uppercase tracking-[0.08em] text-[var(--vs-amber)]">
@@ -744,7 +725,7 @@ export function MarketplaceFeed({
                     Publish your own USDC rate card.
                   </h3>
                   <p className="m-0 mt-2.5 text-[0.875rem] leading-[1.6] text-[var(--vs-body)]">
-                    Verified VeerSec researchers (T1–T4) can open hourly, daily, or
+                    Verified VeerSec auditors can open hourly, daily, or
                     retainer windows backed by Base Sepolia custody and isolated client ratings.
                   </p>
                 </div>

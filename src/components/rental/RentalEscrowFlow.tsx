@@ -120,7 +120,7 @@ export function RentalEscrowFlow() {
                   Lead Invariant Architect
                 </p>
                 <p className="vs-mono m-0 mt-0.5 text-[0.6875rem] text-[var(--vs-muted)]">
-                  T1 Elite · 985 pts
+                  VeerSec Verified · 985 pts
                 </p>
               </div>
             </div>

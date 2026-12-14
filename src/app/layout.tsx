@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     template: "%s · VeerSec",
   },
   description:
-    "Reserve verified T1–T4 Web3 security researchers by the hour, day, or month. Non-overlapping schedule locks, Base Sepolia USDC escrow verification, and proof-bound settlement.",
+    "Reserve verified VeerSec Web3 security auditors by the hour, day, or month. Non-overlapping schedule locks, Base Sepolia USDC escrow verification, and proof-bound settlement.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "VeerSec Auditor Rental",
     title: "VeerSec Auditor Rental",
     description:
-      "Tier-gated Web3 auditor rental with Base Sepolia (84532) USDC escrow verification and 7-day proof acceptance windows.",
+      "VeerSec Web3 auditor rental with Base Sepolia (84532) USDC escrow verification and 7-day proof acceptance windows.",
     url: "/",
   },
   twitter: {

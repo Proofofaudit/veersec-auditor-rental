@@ -260,7 +260,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
                       <div className="mt-2.5 flex items-center justify-between gap-2">
                         <span className="vs-mono text-xs text-[var(--vs-muted)]">Reputation</span>
                         <span className="vs-mono text-xs font-semibold text-[var(--vs-emerald)]">
-                          {user.globalScore} pts · T{user.tier ?? "—"}
+                          {user.globalScore} pts · VeerSec
                         </span>
                       </div>
                     )}

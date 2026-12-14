@@ -21,7 +21,7 @@ const AUDIENCE_COPY = {
       },
       {
         index: "02",
-        title: "Verified T1–T4 track records",
+        title: "Verified auditor track records",
         body: "Every listed auditor clears the VeerSec reputation gate and displays live client ratings from completed engagements.",
       },
       {
@@ -50,8 +50,8 @@ const AUDIENCE_COPY = {
       },
       {
         index: "03",
-        title: "Core bug-finding tier stays isolated",
-        body: "Client star reviews build your marketplace track record without altering or risking your canonical VeerSec tier placement.",
+        title: "Core audit score stays isolated",
+        body: "Client star reviews build your marketplace track record without altering or risking your canonical VeerSec audit score.",
       },
     ],
   },

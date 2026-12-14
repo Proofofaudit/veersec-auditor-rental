@@ -27,7 +27,6 @@ import {
   type RentalListing,
   SERVICE_TYPE_META,
   type ServiceType,
-  TIER_META,
   computeAcceptanceDeadline,
   computeAgreedPrice,
   computeEndTime,
@@ -286,8 +285,6 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
     );
   }
 
-  const tierInfo = TIER_META[listing.tierSnapshot] ?? TIER_META[4];
-
   return (
     <Section tone="white" rules={false} className="py-10 sm:py-14">
       <div className="space-y-6">
@@ -326,8 +323,8 @@ export function ListingDossierView({ listingId }: { listingId: string }) {
                       .join("")
                       .toUpperCase() || "VS"}
                   </span>
-                  <StatusPill tone={listing.tierSnapshot === 1 ? "accent" : "neutral"}>
-                    {tierInfo.name} · {listing.scoreSnapshot} pts
+                  <StatusPill tone={listing.scoreSnapshot >= 900 ? "accent" : "neutral"}>
+                    VeerSec · {listing.scoreSnapshot} pts
                   </StatusPill>
                   <StatusPill tone="emerald">{listing.status}</StatusPill>
                 </div>
